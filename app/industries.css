@@ -1,0 +1,249 @@
+.industries {
+  background: white;
+  text-align: center;
+  overflow: clip;
+  padding: clamp(52px, 5vw, 96px) 0;
+}
+.industries h2 {
+  margin: 0 0 clamp(32px, 3.4vw, 68px);
+  font-size: clamp(36px, 5.25vw, 94px);
+  letter-spacing: -0.065em;
+  line-height: 1.06;
+  font-weight: 680;
+}
+.industries h2 span {
+  color: var(--orange);
+}
+.industryDeck {
+  width: min(99%, 1680px);
+  margin: auto;
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 3.15;
+  container-type: inline-size;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  outline: none;
+}
+.industryCard {
+  --travel: 1cqw;
+  --lens: 78cqw;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 30%;
+  height: 100%;
+  border-radius: 1.65cqw;
+  overflow: hidden;
+  color: white;
+  transition: none;
+  cursor: grab;
+  box-shadow:
+    0 2cqw 2cqw -1.5cqw #0b122058,
+    0 0.6cqw 1.5cqw -0.6cqw #0b12202b;
+  background: #182535;
+}
+.industryCard[aria-current] {
+  cursor: pointer;
+}
+.industryCard:focus-visible,
+.industryDeck:focus-visible .industryCard[aria-current] {
+  outline: 3px solid var(--orange);
+  outline-offset: 5px;
+}
+.industryCard span,
+.industryCard:after {
+  position: absolute;
+  inset: 0;
+  background: center/cover no-repeat;
+  transition: transform 0.85s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.industryCard:after {
+  content: "";
+  background: linear-gradient(transparent 40%, #030a1744 60%, #030a17ec);
+}
+.industryCard strong {
+  position: absolute;
+  z-index: 1;
+  bottom: 8%;
+  left: 6%;
+  width: 88%;
+  font-size: 2.32cqw;
+  color: white;
+  font-weight: 620;
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+.industries p {
+  margin: clamp(32px, 3vw, 60px) auto 22px;
+  max-width: min(90%, 34em);
+  font-size: clamp(17px, 1.45vw, 24px);
+  line-height: 1.4;
+  min-height: 2.8em;
+  text-wrap: balance;
+  color: #465367;
+}
+.industrySR {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.industryActions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(10px, 1.7vw, 32px);
+}
+.industryActions > * {
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 99px;
+}
+.industryActions button {
+  width: 54px;
+  border: 1px solid #c5cad2;
+}
+.industryActions a {
+  background: var(--orange);
+  padding: 0 25px;
+  gap: 10px;
+  font-weight: 680;
+  color: var(--ink);
+}
+.industryActions > *:hover {
+  background: var(--ink);
+  color: white;
+}
+.industryActions > *:active {
+  transform: scale(0.95);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .industryCard:hover span {
+    transform: scale(1.055);
+  }
+}
+@media (max-width: 700px) {
+  .industryDeck {
+    aspect-ratio: 1.24;
+  }
+  .industryCard {
+    width: 69%;
+    --travel: 2.34cqw;
+    --lens: 155cqw;
+    border-radius: 4.5cqw;
+    box-shadow: 0 16px 24px -12px #0b122055;
+  }
+  .industryCard strong {
+    font-size: 6.4cqw;
+  }
+  .industries p {
+    min-height: 4.2em;
+  }
+  .industryActions > * {
+    height: 46px;
+  }
+  .industryActions button {
+    width: 46px;
+  }
+  .industryActions a {
+    padding: 0 15px;
+    font-size: 15px;
+    gap: 5px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .industries p {
+    animation: industryCaption 0.35s ease-out;
+  }
+  @supports (animation-timeline: view()) {
+    .industryDeck {
+      animation: deckRise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+@keyframes industryCaption {
+  from {
+    opacity: 0.2;
+    transform: translateY(5px);
+  }
+}
+@keyframes deckRise {
+  from {
+    transform: translateY(4vh) scale(0.91);
+    opacity: 0.4;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@media (max-width: 700px) {
+  .industryCard:not([aria-current]) strong {
+    opacity: 0;
+  }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .industryCard strong {
+    transition: opacity 0.2s;
+  }
+}
+
+.industryCursor {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  .industryCursor {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 120;
+  }
+  .industryCursor span {
+    display: grid;
+    place-items: center;
+    margin: -24px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: white;
+    color: var(--ink);
+    box-shadow: 0 3px 18px #0b12202b;
+    opacity: 0;
+    scale: 0.6;
+  }
+  .industryDeck:has(+ .industryCursor[data-visible]) .industryCard {
+    cursor: none;
+  }
+  .industryDeck:has(.industryCard:hover) + .industryCursor[data-visible] span {
+    opacity: 1;
+    scale: 1;
+  }
+  .industryDeck:has([data-side="left"]:hover) + .industryCursor svg {
+    rotate: -180deg;
+  }
+  .industryDeck:has([aria-current]:hover) + .industryCursor svg {
+    rotate: -45deg;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .industryCursor span {
+    transition:
+      opacity 0.14s,
+      scale 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .industryCursor svg {
+    transition: rotate 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .industryCursor[data-visible] {
+    transition: transform 65ms ease-out;
+  }
+}

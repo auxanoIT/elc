@@ -1,0 +1,75 @@
+.workBrowser {
+  margin-top: 28px;
+}
+
+.workFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 36px;
+}
+
+.workFilterBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(9, 17, 34, 0.14);
+  background: #ffffff;
+  color: #091122;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.workFilterBtn:hover,
+.workFilterBtn:focus-visible {
+  border-color: #ff6b35;
+  color: #091122;
+}
+
+.workFilterBtn[aria-pressed="true"] {
+  background: #091122;
+  border-color: #091122;
+  color: #ffffff;
+}
+
+.workGrid {
+  animation: workFade 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes workFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .workFilters {
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+
+  .workFilterBtn {
+    padding: 9px 14px;
+    font-size: 13.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workGrid,
+  .workFilterBtn {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,535 @@
+.journal {
+  --motion: cubic-bezier(0.2, 0.72, 0.18, 1);
+}
+.journal h2,
+.closingStage h2 {
+  font-size: clamp(40px, 4.25vw, 76px);
+  letter-spacing: -0.065em;
+  line-height: 1.01;
+  font-weight: 650;
+  text-wrap: initial;
+}
+.inviteCopy em {
+  color: var(--orange);
+}
+.journal p,
+.closingStage p,
+.agencyFoot p {
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+}
+.textLink {
+  font-weight: 620;
+  font-size: clamp(17px, 1.4vw, 24px);
+  display: inline-block;
+  border-bottom: 2px solid var(--orange);
+  padding-bottom: 5px;
+}
+.trustFilm,
+.invitation,
+.agencyFoot {
+  color: white;
+  background: #091122;
+}
+.closingStage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+}
+.closingStage video,
+.closingStage:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.trustFilm .closingStage:after {
+  content: "";
+  background: linear-gradient(90deg, transparent 25%, #091122e6 58%, #091122);
+  z-index: -1;
+}
+.trustCopy {
+  margin: 6% 5% 6% auto;
+  width: 44%;
+}
+.trustCopy h2 span:nth-last-child(-n + 2) {
+  color: var(--orange);
+}
+.closingStage p {
+  color: #d0d8e3;
+  font-size: clamp(17px, 1.35vw, 24px);
+}
+.trustCopy .btn {
+  margin-top: 24px;
+}
+.trustCopy .btn:hover {
+  background: white;
+  color: #091122;
+}
+.journal {
+  padding: 9vw 0;
+}
+.journal h2,
+.inviteCopy h2 {
+  font-size: clamp(46px, 6.7vw, 114px);
+}
+.journal h2 span,
+.inviteCopy h2 span {
+  display: block;
+}
+.journal > p {
+  max-width: 33em;
+}
+.stories {
+  display: grid;
+  grid-template-columns: 1.28fr 1fr 0.96fr;
+  gap: 2.7vw;
+  margin: 5vw 0;
+  align-items: start;
+}
+.stories a:nth-child(2) {
+  margin-top: 7vw;
+}
+.stories a:last-child {
+  margin-top: 2vw;
+}
+.stories a:hover {
+  color: inherit;
+}
+.storyImage {
+  aspect-ratio: 1.28;
+  overflow: hidden;
+  background: #eee;
+  position: relative;
+  margin-bottom: 24px;
+}
+.stories a:first-child .storyImage {
+  aspect-ratio: 1.38;
+}
+.stories a:first-child img {
+  object-position: 18% center;
+}
+.stories a:last-child .storyImage {
+  aspect-ratio: 0.9;
+}
+.storyImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--motion);
+}
+.stories small {
+  color: var(--slate);
+  font-weight: 600;
+}
+.stories h3 {
+  font-size: clamp(25px, 2.13vw, 40px);
+  letter-spacing: -0.05em;
+  margin-top: 10px;
+  text-wrap: initial;
+}
+.stories a:first-child h3 {
+  font-size: clamp(31px, 2.85vw, 54px);
+}
+.stories p {
+  font-size: clamp(16px, 1.2vw, 21px);
+  margin: 18px 0;
+}
+.stories h3 span {
+  background: linear-gradient(var(--orange), var(--orange)) no-repeat left
+    bottom;
+  background-size: 0 2px;
+  transition: background-size 0.7s;
+}
+.stories a:hover h3 span {
+  background-size: 100% 2px;
+}
+.storyImage svg {
+  display: none;
+}
+.invitation .closingStage {
+  align-items: flex-start;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(#091122, #080b11 72%, #091122);
+}
+.invitation video {
+  inset: auto 0 0;
+  margin-inline: auto;
+  width: min(100%, 96svh);
+  height: 54%;
+  object-fit: contain;
+  mask-image:
+    linear-gradient(transparent, #000 13%, #000 90%, transparent),
+    linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+  mask-composite: intersect;
+}
+.inviteCopy {
+  margin: 5vh 5% 55vh;
+}
+.inviteCopy h2 {
+  font-size: min(6.2vw, 8.4vh);
+}
+.inviteCopy p {
+  margin: 2vh auto 3vh;
+}
+.inviteCopy .btn:hover {
+  background: white;
+  color: #091122;
+}
+.agencyFoot {
+  padding: 0 5%;
+  border-top: 1px solid #ffffff29;
+}
+.footGrid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 1fr 0.72fr;
+  gap: 5%;
+  padding: 6vw 0;
+}
+.footGrid > div {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.footGrid strong {
+  margin-bottom: 14px;
+}
+.footGrid p,
+.footGrid a:not(.logo) {
+  font-size: clamp(15px, 1.1vw, 20px);
+  color: #bbc7d9;
+}
+.footGrid p {
+  margin: 12px 0;
+}
+.footGrid a:not(.logo):hover,
+.bigName span:hover {
+  color: var(--orange);
+}
+.footDirect {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 6px;
+}
+.footGrid a.footPhone {
+  color: #ffffff;
+  font-size: clamp(16px, 1.25vw, 21px);
+  font-weight: 560;
+  letter-spacing: -0.015em;
+}
+.footChannels {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.footGrid .footChannels a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #bbc7d9;
+}
+.footSep {
+  color: #5b6982;
+  font-size: 14px;
+}
+.footGrid a.footPhone:hover,
+.footGrid .footChannels a:hover {
+  color: var(--orange);
+}
+.bigName {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 760;
+  letter-spacing: -0.065em;
+  font-size: 17vw;
+  line-height: 1;
+  overflow: hidden;
+  padding-right: 1vw;
+}
+.bigName span {
+  transition: color 0.55s;
+}
+.footBase {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #ffffff30;
+  padding: 26px 0;
+  color: #ced6e4;
+  font-size: 14px;
+}
+.footBase a {
+  height: 50px;
+  width: 50px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff66;
+  border-radius: 50%;
+  font-size: 24px;
+}
+.footBase a:hover {
+  transform: translateY(-5px);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .storyImage:hover img {
+    transform: scale(1.05);
+  }
+  .storyImage:hover svg {
+    display: block;
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    transform: translate(-50%, -50%);
+    width: 68px;
+    height: 68px;
+    padding: 19px;
+    border-radius: 50%;
+    background: var(--orange);
+    pointer-events: none;
+  }
+  .storyImage:hover {
+    cursor: none;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .bigName {
+      view-timeline: --letters;
+    }
+    .bigName span {
+      animation: letterRise linear both;
+      animation-timeline: --letters;
+    }
+    .journal h2 span,
+    .stories a,
+    .storyImage {
+      animation: closingEnter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+    .storyImage {
+      animation-name: storyReveal;
+    }
+    .journal h2 span + span {
+      animation-range: entry 10% entry 90%;
+    }
+    @keyframes letterRise {
+      from {
+        transform: translateY(90%);
+      }
+    }
+    @keyframes storyReveal {
+      from {
+        clip-path: inset(0 0 75%);
+      }
+      to {
+        clip-path: inset(0);
+      }
+    }
+    @keyframes closingEnter {
+      from {
+        opacity: 0;
+        translate: 0 28px;
+      }
+    }
+    @media (min-width: 901px) and (min-height: 590px) {
+      .trustCopy h2 {
+        font-size: min(4.25vw, 8svh);
+      }
+      .trustCopy p,
+      .inviteCopy p {
+        font-size: clamp(16px, min(1.35vw, 2.6svh), 24px);
+      }
+      .trustFilm,
+      .invitation {
+        height: 200svh;
+        view-timeline: --cinematic;
+      }
+      .invitation {
+        height: 185svh;
+      }
+      .closingStage {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+      }
+      .trustFilm video,
+      .trustFilm .closingStage:after,
+      .trustCopy h2,
+      .trustCopy h2 span,
+      .trustCopy > div,
+      .inviteCopy h2 span,
+      .inviteCopy > div,
+      .invitation video {
+        animation: closingEnter linear both;
+        animation-timeline: --cinematic;
+        animation-range: contain 70% contain 85%;
+      }
+      .trustFilm video {
+        animation-name: phonesLeft;
+        animation-range: contain;
+        animation-timing-function: cubic-bezier(.38,0,.24,1);
+        mask-image: linear-gradient(90deg,black 85%,transparent);
+      }
+      @keyframes phonesLeft {
+        0%,
+        10% {
+          translate: 0;
+        }
+        61% {
+          translate: -7%;
+          opacity: 1;
+        }
+        100% {
+          translate: -8%;
+          opacity: 0.65;
+        }
+      }
+      .trustFilm .closingStage:after {
+        animation-name: darken;
+        animation-range: contain 18% contain 43%;
+      }
+      @keyframes darken {
+        from {
+          opacity: 0;
+        }
+      }
+      .trustCopy h2 {
+        animation-range: contain 34% contain 47%;
+      }
+      .trustCopy h2 span {
+        animation-name: illuminate;
+      }
+      @keyframes illuminate {
+        from {
+          color: #8995aa;
+        }
+      }
+      .invitation video {
+        animation-name: laptop;
+        animation-range: contain;
+      }
+      @keyframes laptop {
+        0% {
+          opacity: 0.25;
+          translate: 0 -30%;
+        }
+        25%,
+        48% {
+          opacity: 1;
+          translate: 0 -30%;
+        }
+        72%,
+        100% {
+          translate: none;
+        }
+      }
+      .inviteCopy h2 span {
+        animation-name: maskLine;
+        animation-range: contain 54% contain 71%;
+      }
+      .inviteCopy h2 span + span {
+        animation-range: contain 60% contain 76%;
+      }
+      @keyframes maskLine {
+        from {
+          clip-path: inset(0 0 100%);
+          translate: 0 32px;
+        }
+        to {
+          clip-path: inset(-6%);
+          translate: none;
+        }
+      }
+      .closingStage:focus-within :is(.trustCopy, .inviteCopy) * {
+        animation: none;
+      }
+    }
+  }
+}
+@media (max-width: 1000px) {
+  .footGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+}
+@media (max-width: 900px), (max-height: 589px) {
+  .closingStage {
+    min-height: 0;
+    display: block;
+    padding: 0 6% 68px;
+  }
+  .trustFilm video,
+  .invitation video {
+    display: block;
+    position: relative;
+    inset: auto;
+    width: 114%;
+    margin: 0 -7%;
+    height: auto;
+    aspect-ratio: 16/9;
+    object-fit: contain;
+    mask-image: linear-gradient(black 78%, transparent);
+  }
+  .trustFilm .closingStage:after {
+    display: none;
+  }
+  .trustCopy {
+    width: 100%;
+    margin: 0;
+  }
+  .invitation .closingStage {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    padding: 60px 6% 0;
+  }
+  .inviteCopy {
+    margin: 0;
+  }
+  .inviteCopy h2 {
+    font-size: clamp(36px, 7vw, 62px);
+  }
+}
+@media (max-width: 760px) {
+  .stories {
+    display: block;
+  }
+  .stories a {
+    display: block;
+    margin: 42px 0;
+  }
+  .journal {
+    padding: 68px 0;
+  }
+  .journal h2,
+  .trustCopy h2 {
+    font-size: 10vw;
+  }
+  .footGrid {
+    gap: 26px 14px;
+    padding: 44px 0;
+  }
+  .footGrid > div:first-child {
+    grid-column: span 2;
+  }
+  .bigName {
+    font-size: 16.7vw;
+  }
+  .footBase {
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,682 @@
+.cinema {
+  background: #070d18;
+  color: white;
+  isolation: isolate;
+}
+.filmControls {
+  position: sticky;
+  top: calc(100svh - 72px);
+  height: 0;
+  z-index: 4;
+  text-align: right;
+  padding-right: 3%;
+}
+.filmControls button,
+.chapterCopy a,
+.viewFilm span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #11192680;
+  backdrop-filter: blur(18px);
+  border: 1px solid #ffffff55;
+  border-radius: 50px;
+  color: white;
+  padding: 14px 22px;
+}
+.filmControls button {
+  padding: 12px;
+}
+.filmControls svg {
+  width: 18px;
+  height: 18px;
+}
+.cinema :is(button, a):is(:hover, :focus-visible) {
+  color: white;
+  border-color: var(--orange);
+}
+.wallStage,
+.chapterStage {
+  position: relative;
+  height: 100svh;
+  min-height: 640px;
+  overflow: hidden;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+}
+.filmGrid,
+.filmScene,
+.filmScene video,
+.wallStage:after,
+.chapterStage:after,
+.filmScene:before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+.filmGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.17fr 1fr;
+  gap: 1.25vw;
+  inset: -12% -4%;
+  width: 108%;
+  height: 124%;
+  transform-origin: 50% 35%;
+}
+.filmGrid > div {
+  display: grid;
+  gap: 1.25vw;
+  grid-template-rows: 48% 52%;
+  min-width: 0;
+  min-height: 0;
+}
+.filmGrid > div:nth-child(2) {
+  grid-template-rows: 59% 41%;
+}
+.filmGrid > div:last-child {
+  grid-template-rows: 53% 47%;
+}
+.cinema video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  min-height: 0;
+  min-width: 0;
+}
+.filmGrid video {
+  border-radius: 14px;
+}
+.filmGrid video[data-film="6"] {
+  object-fit: contain;
+  background: #080f17;
+}
+.wallStage:after,
+.chapterStage:after {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(
+    #070d181a,
+    #03091399 40%,
+    #030913ac 55%,
+    #070d1822
+  );
+}
+.wallStage h2,
+.chapterCopy h2,
+.manifest p {
+  font-size: clamp(42px, 4.7vw, 76px);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.052em;
+  color: white;
+  margin: 0;
+}
+.wallStage h2 {
+  text-align: center;
+  padding: 0 4%;
+}
+.wallStage b,
+.chapterCopy small {
+  color: var(--orange);
+}
+.manifest {
+  padding: 9vw 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  perspective: 950px;
+}
+.manifest p {
+  width: 71%;
+  font-size: clamp(36px, 3.65vw, 66px);
+}
+.sculpture {
+  width: 21%;
+  aspect-ratio: 1;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: turnMark 7s infinite ease-in-out;
+}
+.sculpture i {
+  position: absolute;
+  inset: 0;
+  mask: url(/brand/mark.svg) center/contain no-repeat;
+  background: linear-gradient(120deg, #863415, #ed551e, #87311a);
+}
+.sculpture i:last-child {
+  background: linear-gradient(110deg, #ff6b35 35%, #ffae73 48%, #ff6b35 61%);
+  background-size: 300%;
+  animation: sheen 7s infinite;
+}
+@keyframes sheen {
+  0% {
+    background-position: 100%;
+  }
+  32%,
+  100% {
+    background-position: 0%;
+  }
+}
+@keyframes turnMark {
+  30%,
+  90% {
+    transform: rotateY(0);
+  }
+  55% {
+    transform: rotateY(-38deg) rotateX(8deg);
+  }
+}
+.chapterCopy {
+  margin-left: 6vw;
+  width: 41vw;
+  position: relative;
+  z-index: 1;
+}
+.chapterCopy h2 {
+  font-size: clamp(58px, 7.25vw, 128px);
+}
+.chapterCopy small {
+  font-size: clamp(22px, 2.5vw, 40px);
+  font-weight: 700;
+}
+.chapterCopy p {
+  font-size: clamp(19px, 1.65vw, 30px);
+  line-height: 1.3;
+  color: #edf0fa;
+  max-width: 29em;
+  margin: 0.95em 0 1.3em;
+}
+.chapterCopy a {
+  margin: 0 8px 10px 0;
+  font-size: 16px;
+}
+.chapterCopy a + a {
+  background: none;
+  border-color: transparent;
+  padding-inline: 4px;
+}
+.filmScene {
+  isolation: isolate;
+  background: radial-gradient(
+    ellipse at 74% 90%,
+    #546ab8,
+    #182250 37%,
+    #080e20 76%
+  );
+}
+.filmScene video {
+  z-index: -1;
+  object-position: 50% 50%;
+}
+.chapterStage:after {
+  background: linear-gradient(90deg, #060c19f5, #070d18ce 32%, #070d1800 72%);
+}
+.chapter:nth-child(-n + 2) video {
+  left: 30%;
+  width: 76%;
+  mask-image: linear-gradient(90deg, transparent, #000 40%);
+}
+.chapter:last-child video {
+  object-position: 42% 42%;
+}
+.chapter:last-child video[data-film="1"] {
+  transform: scale(1.28);
+}
+.filmScene video + video {
+  opacity: 0;
+  animation: secondFilm 12s infinite;
+}
+@keyframes secondFilm {
+  42%,
+  100% {
+    opacity: 0;
+  }
+  50%,
+  92% {
+    opacity: 1;
+  }
+}
+.chapter:last-child video + video {
+  animation: thirdFilm 18s infinite;
+}
+.chapter:last-child video:last-child {
+  animation-delay: 6s;
+}
+@keyframes thirdFilm {
+  0%,
+  29%,
+  70%,
+  100% {
+    opacity: 0;
+  }
+  35%,
+  64% {
+    opacity: 1;
+  }
+}
+.auren {
+  position: absolute;
+  top: 10%;
+  left: 58%;
+  width: min(34vw, 53vh);
+  padding: clamp(7px, 1vw, 18px);
+  border-radius: 14%/7%;
+  background: #060913;
+  box-shadow:
+    0 0 0 2px #bac1cc,
+    6px 1px 0 #535468,
+    11px 1px 0 #c7c5bf,
+    14px 0 0 #535468,
+    20px 30px 70px #0008;
+  transform: perspective(1200px) rotateY(-19deg) rotateZ(10deg);
+  font-size: min(1.45vw, 2.3vh);
+  animation: phoneIn 14s infinite;
+}
+.auren > div {
+  background: linear-gradient(155deg, #273759, #080d1c 70%);
+  padding: 16% 7% 36%;
+  border-radius: 12%/6%;
+}
+.auren strong,
+.auren span,
+.auren b {
+  display: block;
+}
+.auren strong {
+  margin-top: 12%;
+  font-size: 1.55em;
+  letter-spacing: -0.06em;
+}
+.auren p {
+  color: #e0e8ff;
+  font-size: 1em;
+  margin: 6% 0;
+}
+.auren span,
+.auren b {
+  padding: 5%;
+  background: #ffffff13;
+  border: 1px solid #ffffff26;
+  margin: 3% 0;
+  border-radius: 12px;
+  animation: activity 14s infinite;
+}
+.auren b {
+  background: white;
+  color: #0b1220;
+  text-align: center;
+  animation-delay: 2.2s;
+}
+@keyframes activity {
+  0%,
+  95%,
+  100% {
+    opacity: 0;
+    translate: 0 12px;
+  }
+  5%,
+  78% {
+    opacity: 1;
+    translate: none;
+  }
+}
+@keyframes phoneIn {
+  0%,
+  55%,
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  65%,
+  90% {
+    opacity: 0;
+    translate: 0 -10%;
+  }
+}
+.chapter:first-child video {
+  animation: footage 14s infinite;
+}
+@keyframes footage {
+  0%,
+  53%,
+  100% {
+    opacity: 0;
+  }
+  65%,
+  90% {
+    opacity: 1;
+  }
+}
+.viewFilm {
+  position: absolute;
+  inset: 0 0 0 48%;
+  overflow: hidden;
+}
+.viewFilm span {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .viewFilm:hover span {
+    display: grid;
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform: translate(var(--x), var(--y)) translate(14px, 14px);
+    transition: transform 0.12s ease-out;
+    pointer-events: none;
+    font-size: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .filmGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    inset: -12% -10%;
+    width: 120%;
+  }
+  .filmGrid > div {
+    display: contents;
+  }
+  .filmGrid video {
+    height: 100%;
+    border-radius: 10px;
+  }
+  .filmGrid {
+    top: 0;
+    height: 112%;
+    grid-template-rows: 66vw 1fr 1fr 1fr;
+  }
+  .filmGrid video[data-film="6"] {
+    order: -1;
+    grid-column: span 2;
+  }
+  .filmGrid video[data-film="4"] {
+    order: 1;
+    grid-column: span 2;
+  }
+  .wallStage h2 {
+    font-size: clamp(30px, 7.7vw, 40px);
+  }
+  .manifest {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 30px;
+    padding: 64px 6%;
+  }
+  .manifest p {
+    width: 100%;
+    font-size: clamp(27px, 7vw, 36px);
+  }
+  .chapterStage {
+    align-items: end;
+    min-height: 740px;
+  }
+  .chapterCopy {
+    width: 88%;
+    padding-bottom: 60px;
+  }
+  .chapterCopy h2 {
+    font-size: clamp(46px, 12vw, 69px);
+  }
+  .chapterCopy p {
+    font-size: 18px;
+    margin: 18px 0;
+  }
+  .chapterStage:after {
+    background: linear-gradient(transparent 25%, #070d18db 52%, #070d18 85%);
+  }
+  .chapter:nth-child(-n + 2) video,
+  .chapter:last-child video {
+    width: 100%;
+    height: 58%;
+    left: 0;
+    mask-image: none;
+    object-position: center;
+  }
+  .auren {
+    top: 5%;
+    left: 21%;
+    width: min(60vw, 300px);
+    font-size: min(3vw, 15px);
+  }
+  .viewFilm {
+    inset: 0 0 55%;
+  }
+}
+.cinema[data-paused="true"] * {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cinema * {
+    animation: none !important;
+  }
+  .filmControls,
+  .sculpture i:not(:last-child),
+  .chapter:first-child video {
+    display: none;
+  }
+  .sculpture i:last-child {
+    background: var(--orange);
+    transform: none !important;
+  }
+}
+.filmScene:not([data-visible]) :is(video, .auren, .auren *),
+.sculpture:not([data-visible]),
+.sculpture:not([data-visible]) i {
+  animation-play-state: paused !important;
+}
+@media (max-width: 760px) {
+  .chapter:last-child video[data-film="0"] {
+    object-position: 68% 50%;
+  }
+  .chapter:last-child video[data-film="5"] {
+    object-position: 56% 40%;
+  }
+}
+.wallStage h2 span {
+  color: white;
+}
+.wallStage em {
+  color: white;
+  display: inline-block;
+  font-style: normal;
+}
+.wallStage b {
+  font-weight: inherit;
+}
+.cinema[data-directed] .mosaic {
+  height: 355vh;
+}
+.cinema[data-directed] :is(.wallStage, .serviceStage) {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-height: 0;
+  overflow: hidden;
+}
+.cinema[data-directed] .filmGrid {
+  top: 20vh;
+  height: 158vh;
+  transform-origin: 50% 30vh;
+  gap: 1.4vw;
+  grid-template-columns: 1fr 1.12fr 1fr;
+}
+.cinema[data-directed] .filmGrid > div {
+  grid-template-rows: 76vh 82vh;
+  gap: 1.4vw;
+}
+.cinema[data-directed] .filmGrid > div:nth-child(2) {
+  grid-template-rows: clamp(37vh, 21.2vw, 60vh) 105vh;
+}
+.cinema[data-directed] .filmGrid > div:last-child {
+  grid-template-rows: 68vh 90vh;
+}
+.cinema[data-directed] .wallStage h2 {
+  font-size: clamp(36px, 3.8vw, 76px);
+  font-weight: 560;
+  letter-spacing: -0.047em;
+  text-shadow: 0 2px 26px #000a;
+}
+.cinema[data-directed] .wallStage:after {
+  background: linear-gradient(
+    transparent,
+    #030714a8 40%,
+    #030714b8 58%,
+    transparent
+  );
+}
+.cinema[data-directed] .manifest {
+  padding: 7vw 5%;
+}
+.cinema[data-directed] .manifest p {
+  font-size: clamp(34px, 3.35vw, 66px);
+  font-weight: 550;
+}
+.cinema[data-directed] #services {
+  height: 445vh;
+}
+.cinema[data-directed] .chapter {
+  position: absolute;
+  inset: 0;
+  background: #090f1d;
+}
+.cinema[data-directed] .chapterStage {
+  height: 100%;
+  min-height: 0;
+}
+.cinema[data-directed] .filmScene {
+  scale: var(--zoom);
+}
+.cinema[data-directed] .auren {
+  rotate: var(--drift);
+  top: 9%;
+  width: min(34vw, 55vh);
+}
+.cinema[data-directed] .chapterCopy {
+  margin-left: 5%;
+  width: 44%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.cinema[data-directed] .chapterCopy :is(small, h2) {
+  translate: 0 var(--lift);
+  filter: blur(var(--softness));
+  opacity: var(--title-opacity);
+}
+.cinema[data-directed] .chapterCopy small {
+  font-size: clamp(18px, 1.5vw, 29px);
+  margin-bottom: 1.4vh;
+}
+.cinema[data-directed] .chapterCopy h2 {
+  font-size: min(7.65vw, 14.5vh);
+  font-weight: 560;
+  line-height: 0.97;
+  letter-spacing: -0.065em;
+}
+.cinema[data-directed] .chapterCopy p {
+  margin: clamp(20px, 2.8vh, 34px) 0 clamp(24px, 3.2vh, 38px);
+  max-width: 24em;
+  font-size: clamp(17px, min(1.55vw, 2.6vh), 28px);
+}
+.cinema[data-directed] .chapterCopy :is(p, .serviceLinks) {
+  opacity: var(--clarity);
+  translate: 0 calc(var(--lift) * 0.08);
+}
+.chapterCopy a {
+  border-radius: 11px;
+  padding: 14px 19px;
+}
+.cinema[data-directed] .chapterCopy a {
+  font-size: clamp(14px, 1.2vw, 21px);
+}
+.cinema[data-directed] .chapterCopy a + a {
+  padding-inline: 0;
+}
+.cinema[data-directed] .chapterStage:after {
+  background:
+    linear-gradient(90deg, #060c19ee, #070d189c 33%, transparent 72%),
+    linear-gradient(0deg, #050915a6, transparent 48%);
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .manifest p {
+      view-timeline: --words;
+    }
+    .manifest p span {
+      animation: lightWord linear both;
+      animation-timeline: --words;
+    }
+    @keyframes lightWord {
+      from {
+        color: #778092;
+      }
+      to {
+        color: white;
+      }
+    }
+    @media (max-width: 760px) {
+      .mosaic {
+        height: 165svh;
+        view-timeline: --wall;
+      }
+      .wallStage {
+        position: sticky;
+        top: 0;
+        min-height: 0;
+      }
+      .filmGrid {
+        animation: mobileWall linear both;
+        animation-timeline: --wall;
+        animation-range: contain;
+      }
+      .wallStage h2,
+      .filmGrid video:not([data-film="6"]) {
+        animation: revealTiles linear both;
+        animation-timeline: --wall;
+        animation-range: contain 5% contain 42%;
+      }
+      @keyframes revealTiles {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes mobileWall {
+        from {
+          transform: translateY(calc(50svh - 33vw));
+        }
+        50% {
+          transform: translateY(0);
+        }
+        to {
+          transform: translateY(-10%);
+        }
+      }
+      .chapterCopy h2 {
+        animation: riseIn linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 95%;
+      }
+      @keyframes riseIn {
+        from {
+          opacity: 0;
+          filter: blur(7px);
+          translate: 0 26px;
+        }
+        to {
+          opacity: 1;
+          filter: none;
+          translate: none;
+        }
+      }
+    }
+  }
+}

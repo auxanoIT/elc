@@ -1,0 +1,18 @@
+node_modules/
+.next/
+.vercel/
+.env*
+.data/
+next-env.d.ts
+*.log
+*.tsbuildinfo
+
+# Local scratch, mockups, and preview captures
+/*.jpg
+/*.png
+/*.zip
+/Agency-Research.html
+/Design-Board.html
+/Selected-Work-Copy.md
+/CONTENT.md
+/design/

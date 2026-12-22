@@ -1,0 +1,18 @@
+# Nobizara · creative technology studio
+
+## Review the build
+Run `npm ci` and `npm run dev -- -H 127.0.0.1 -p 3001`. Start at http://127.0.0.1:3001. The default content has 43 public pages. Run `npm run build` for the production bundle. Run `node tests/integrations.cjs` on Node 26 for offline mock tests. Run `npm test` only against an unconfigured local development server with Chrome installed. It submits a local test enquiry, checks links and responsive layouts, and saves previews.
+
+## Design references
+The [reference document](https://docs.google.com/document/d/1ooBpo0mIf1uJjM3wTR7hBkFU6rI-IGdLHRvVxqicz5s/edit) supplies the service hierarchy and initial Direction C. The Nobizara identity supersedes the original palette. The homepage leads with a single idea and three buying paths. The site adapts the brevity of [Metalab](https://www.metalab.com/), the capability hierarchy of [Spiria](https://www.spiria.com/en), and the project storytelling of [Huge](https://www.hugeinc.com/case-study/cointracker), [Code and Theory](https://www.codeandtheory.com/work/time) and [Instrument](https://www.instrument.com/work/servicenow-rebrand). Service search runs locally using keywords. The interactive examples use fixed sample inputs.
+
+## Before launch
+Set environment variables in .env.local or the deployment provider. Keep keys private. Restart after changes. Rebuild static pages for public identity or domain changes.
+
+- SITE_URL — canonical public origin with https and no trailing slash. The fallback is the local preview.
+- OFFICE_ADDRESS and CONTACT_EMAIL — public details in the footer. ENQUIRY_TO is separate and private.
+- RESEND_API_KEY, ENQUIRY_FROM and ENQUIRY_TO — use a [verified Resend sender](https://resend.com/docs/send-with-nextjs) and receiving mailbox. The sender stays fixed and Reply-To uses the lead’s address. Without configuration, development writes JSON to .data and production returns 503. Never set LOCAL_PREVIEW on a public deployment. Keep .data private and clear local test submissions when no longer needed. Confirm a real authorised test message before ads. Configure persistent rate limiting, a retention policy and privacy notice before public traffic.
+- SANITY_PROJECT_ID and SANITY_DATASET — optional public dataset. Register the default export from sanity/agencyPost.ts in your Studio schema types, keeping the import of app/data.ts available. Publish title, slug, intro, service and sections with headings and bodies. The [Query API](https://www.sanity.io/docs/http-reference/query) fetches published entries with a five-minute cache. Matching slugs replace local posts. Keep slugs unique and use lowercase letters, numerals and hyphens. Article → service → pillar determines the cluster.
+- In app/data.ts, fill team with name, role and bio after approval. In app/editorial.ts add approved projects before the concepts, with concept set to false. Use the five prompts in CONTENT.md. Confirm budgets in app/brief.ts, social cards and licensed imagery before promotion.
+- Add campaign parameters to ad destinations, e.g. /services/enterprise-websites?utm_source=google&utm_medium=cpc&utm_campaign=enterprise. They persist during the tab session and travel with the brief. Reconcile delivered enquiries against qualified meetings and closed sales. No advertising pixels are installed.
+- Use [Google Partners requirements](https://support.google.com/google-ads/answer/9702452?hl=en) to plan account performance, spend and certifications. For commerce projects review the [Shopify partner programme](https://help.shopify.com/en/partners/help-support/faq/partner-program). Only display badges after the provider grants the applicable rights.

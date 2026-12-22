@@ -1,0 +1,832 @@
+.abPage {
+  --ab-navy: #091122;
+  --ab-orange: #ff6b35;
+  --ab-white: #ffffff;
+  --ab-grey: #e9e9e9;
+  --ab-rule: rgba(9, 17, 34, 0.14);
+  --ab-muted: #525d72;
+  --ab-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  background: var(--ab-white);
+  color: var(--ab-navy);
+  overflow-x: clip;
+}
+
+/* Override global header IntersectionObserver .wait rule so AboutStudio owns motion */
+.abPage section.wait {
+  opacity: 1 !important;
+  translate: none !important;
+  transition: none !important;
+}
+
+.abWrap {
+  width: min(92%, 1440px);
+  margin: 0 auto;
+}
+
+/* Safe progressive reveals (visible by default for SSR, JS-off, and reduced-motion) */
+.abPage [data-ab-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+.abPage.abMotion [data-ab-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.85s var(--ab-ease),
+    transform 0.95s var(--ab-ease);
+}
+
+.abPage.abMotion [data-ab-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* SECTION 01 — HERO */
+.abHero {
+  background: var(--ab-white);
+  padding: clamp(118px, 14vh, 176px) 0 clamp(44px, 5vw, 72px);
+}
+
+.abHeroTitle {
+  margin: 0;
+  font-size: clamp(46px, 8.6vw, 142px);
+  font-weight: 640;
+  letter-spacing: -0.06em;
+  line-height: 0.95;
+  color: var(--ab-navy);
+}
+
+.abMaskLine {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.abMaskInner {
+  display: inline-block;
+  transform: none;
+}
+
+.abPage.abMotion .abMaskInner {
+  transform: translateY(105%);
+  transition: transform 1s var(--ab-ease);
+}
+
+.abPage.abMotion.abHeroReady .abMaskInner {
+  transform: translateY(0);
+}
+
+.abDelay2 {
+  transition-delay: 120ms;
+}
+
+.abHeroTitle em {
+  font-style: normal;
+  color: var(--ab-orange);
+}
+
+.abHeroAction {
+  margin-top: clamp(28px, 3.2vw, 44px);
+}
+
+.abHeroCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: clamp(17px, 1.35vw, 21px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ab-navy);
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid var(--ab-navy);
+  transition:
+    color 0.25s var(--ab-ease),
+    border-color 0.25s var(--ab-ease);
+}
+
+.abHeroCta:hover {
+  color: var(--ab-orange);
+  border-color: var(--ab-orange);
+}
+
+/* SECTION 02 — SHOWREEL */
+.abShowreel {
+  background: var(--ab-white);
+  padding-bottom: clamp(72px, 8.5vw, 132px);
+}
+
+.abShowreelFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--ab-navy);
+}
+
+.abPage.abMotion .abShowreelFrame {
+  opacity: 1;
+  transform: scale(0.985);
+  clip-path: inset(4% 0 0 0 round 18px);
+  transition:
+    clip-path 1.05s var(--ab-ease),
+    transform 1.15s var(--ab-ease);
+}
+
+.abPage.abMotion .abShowreelFrame.is-in {
+  transform: scale(1);
+  clip-path: inset(0 0 0 0 round 18px);
+}
+
+.abShowreelFrame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.abPlayControl {
+  position: absolute;
+  left: clamp(14px, 2vw, 24px);
+  bottom: clamp(14px, 2vw, 24px);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(9, 17, 34, 0.86);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  display: grid;
+  place-items: center;
+  transition:
+    background 0.25s var(--ab-ease),
+    transform 0.25s var(--ab-ease),
+    color 0.25s var(--ab-ease);
+}
+
+.abPlayControl:hover {
+  background: var(--ab-orange);
+  border-color: var(--ab-orange);
+  color: var(--ab-navy);
+  transform: scale(1.06);
+}
+
+.abPlayControlLight {
+  background: rgba(9, 17, 34, 0.84);
+  color: #ffffff;
+}
+
+/* SECTION 03 — AGENCY STATEMENT */
+.abStatement {
+  background: var(--ab-white);
+  padding: clamp(56px, 7vw, 108px) 0 clamp(68px, 8vw, 120px);
+}
+
+.abStatementText {
+  margin: 0;
+  max-width: 82%;
+  font-size: clamp(30px, 4.4vw, 66px);
+  font-weight: 560;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  color: var(--ab-navy);
+}
+
+.abToneLine {
+  color: var(--ab-navy);
+  transition: color 0.9s var(--ab-ease);
+}
+
+.abPage.abMotion .abStatementText:not(.is-in) .abToneLine {
+  color: #9aa3b2;
+}
+
+.abPage.abMotion .abStatementText.is-in .abToneLine:nth-child(2) {
+  transition-delay: 140ms;
+}
+
+.abPage.abMotion .abStatementText.is-in .abToneLine:nth-child(3) {
+  transition-delay: 280ms;
+}
+
+.abStatementSupport {
+  margin-top: clamp(36px, 4.5vw, 64px);
+  max-width: 620px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.abStatementSupport p {
+  margin: 0;
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.58;
+  color: var(--ab-muted);
+}
+
+/* SECTION 05 — LEADERSHIP */
+.abLeadership {
+  background: var(--ab-white);
+  padding: clamp(48px, 6vw, 88px) 0 clamp(92px, 10vw, 152px);
+  border-top: 1px solid var(--ab-rule);
+}
+
+.abLeadHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: clamp(40px, 4.8vw, 68px);
+}
+
+.abLeadIntro {
+  margin: 0 0 20px;
+  font-size: clamp(32px, 4.3vw, 62px);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1.02;
+  color: var(--ab-navy);
+}
+
+.abLeadSupport {
+  margin: 0;
+  max-width: 560px;
+  font-size: clamp(16.5px, 1.25vw, 19px);
+  line-height: 1.58;
+  color: var(--ab-muted);
+}
+
+.abLeadNav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.abLeadNav button {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--ab-rule);
+  color: var(--ab-navy);
+  display: grid;
+  place-items: center;
+  transition:
+    background 0.25s var(--ab-ease),
+    border-color 0.25s var(--ab-ease),
+    color 0.25s var(--ab-ease),
+    opacity 0.25s var(--ab-ease);
+}
+
+.abLeadNav button:hover:not(:disabled) {
+  background: var(--ab-navy);
+  border-color: var(--ab-navy);
+  color: #ffffff;
+}
+
+.abLeadNav button:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+
+.abLeaderTrack {
+  display: flex;
+  gap: clamp(20px, 2.5vw, 36px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-inline: max(4%, calc((100vw - 1440px) / 2));
+  padding-bottom: 12px;
+  cursor: grab;
+  scrollbar-width: none;
+  user-select: none;
+}
+
+.abLeaderTrack::-webkit-scrollbar {
+  display: none;
+}
+
+.abLeaderTrack.dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+}
+
+.abLeaderCard {
+  flex: 0 0 calc((min(92vw, 1440px) - 72px) / 3.15);
+  scroll-snap-align: start;
+  min-width: 280px;
+}
+
+.abLeaderMedia {
+  aspect-ratio: 4 / 5;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #e9e9e9;
+}
+
+.abLeaderMedia img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.75s var(--ab-ease);
+}
+
+.abLeaderCard:hover .abLeaderMedia img {
+  transform: scale(1.035);
+}
+
+.abLeaderMeta {
+  margin-top: 18px;
+}
+
+.abLeaderMeta h3 {
+  margin: 0;
+  font-size: clamp(19px, 1.45vw, 22px);
+  font-weight: 620;
+  letter-spacing: -0.03em;
+  color: var(--ab-navy);
+}
+
+.abLeaderMeta p {
+  margin: 4px 0 0;
+  font-size: 15px;
+  color: var(--ab-muted);
+}
+
+.abLeaderBio {
+  margin-top: 10px !important;
+  line-height: 1.5;
+  max-width: 34ch;
+}
+
+.abLeaderLink {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ab-navy);
+}
+
+.abLeaderLink:hover {
+  color: var(--ab-orange);
+}
+
+/* SECTION 06 — WHO WE ARE (Split-screen on #E9E9E9) */
+.abCulture {
+  background: var(--ab-grey);
+  color: var(--ab-navy);
+  padding: clamp(80px, 9.5vw, 148px) 0;
+}
+
+.abCultureGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+}
+
+.abCultureCopy {
+  max-width: 560px;
+}
+
+.abCultureLead {
+  margin: 0 0 24px;
+  font-size: clamp(26px, 2.8vw, 40px);
+  font-weight: 590;
+  letter-spacing: -0.04em;
+  line-height: 1.16;
+  color: var(--ab-navy);
+}
+
+.abCultureCopy p {
+  margin: 0 0 18px;
+  font-size: clamp(16.5px, 1.25vw, 19px);
+  line-height: 1.62;
+  color: #364155;
+}
+
+.abCultureCopy p:last-child {
+  margin-bottom: 0;
+}
+
+.abSquareVideo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #e9e9e9;
+}
+
+.abPage.abMotion .abCultureMedia .abSquareVideo {
+  transform: scale(0.96);
+  transition: transform 1s var(--ab-ease);
+}
+
+.abPage.abMotion .abCultureMedia.is-in .abSquareVideo {
+  transform: scale(1);
+}
+
+.abSquareVideo video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  /* Softly matches the #D6D6D6 video background into the #E9E9E9 section canvas */
+  filter: brightness(1.065) contrast(1.02);
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, #000 66%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, #000 66%, transparent 100%);
+}
+
+/* SECTION 07 — WHAT WE BELIEVE (Editorial Accordion) */
+.abBelieve {
+  background: var(--ab-white);
+  padding: clamp(88px, 10vw, 152px) 0;
+}
+
+.abBelieveHead {
+  display: grid;
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
+  gap: 20px 48px;
+  align-items: baseline;
+  margin-bottom: clamp(44px, 5vw, 72px);
+}
+
+.abBelieveHead h2 {
+  margin: 0;
+  font-size: clamp(32px, 4.2vw, 60px);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1.02;
+  color: var(--ab-navy);
+}
+
+.abBelieveHead p {
+  margin: 0;
+  max-width: 44ch;
+  font-size: clamp(17px, 1.35vw, 21px);
+  line-height: 1.5;
+  color: var(--ab-muted);
+}
+
+.abAccordionList {
+  border-top: 1px solid var(--ab-rule);
+}
+
+.abAccRow {
+  border-bottom: 1px solid var(--ab-rule);
+}
+
+.abAccRow h3 {
+  margin: 0;
+}
+
+.abAccTrigger {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) 36px;
+  gap: 16px 28px;
+  align-items: center;
+  text-align: left;
+  padding: clamp(24px, 3vw, 38px) 0;
+  color: var(--ab-navy);
+  transition: color 0.25s var(--ab-ease);
+}
+
+.abAccTrigger:hover {
+  color: var(--ab-orange);
+}
+
+.abAccNum {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--ab-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.abAccTitle {
+  font-size: clamp(22px, 2.7vw, 38px);
+  font-weight: 580;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+}
+
+.abAccIcon {
+  display: grid;
+  place-items: center;
+  transition: transform 0.35s var(--ab-ease);
+}
+
+.abAccRow.is-open .abAccIcon {
+  transform: rotate(45deg);
+  color: var(--ab-orange);
+}
+
+.abAccPanel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.42s var(--ab-ease);
+}
+
+.abAccRow.is-open .abAccPanel {
+  grid-template-rows: 1fr;
+}
+
+.abAccPanelInner {
+  overflow: hidden;
+}
+
+.abAccPanelInner p {
+  margin: 0;
+  padding: 0 0 clamp(26px, 3vw, 38px) 100px;
+  max-width: 64ch;
+  font-size: clamp(16.5px, 1.3vw, 19px);
+  line-height: 1.62;
+  color: var(--ab-muted);
+}
+
+/* SECTION 08 — OUR EXPERTISE (Floating hover preview) */
+.abExpertise {
+  position: relative;
+  background: var(--ab-white);
+  padding: clamp(32px, 4vw, 60px) 0 clamp(96px, 11vw, 168px);
+}
+
+.abExpertiseTitle {
+  margin: 0 0 clamp(44px, 5vw, 72px);
+  font-size: clamp(36px, 5vw, 76px);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+  color: var(--ab-navy);
+}
+
+.abDisciplineList {
+  border-top: 1px solid var(--ab-rule);
+}
+
+.abDiscRow {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 16px 28px;
+  align-items: center;
+  padding: clamp(28px, 3.6vw, 48px) 0;
+  border-bottom: 1px solid var(--ab-rule);
+  color: var(--ab-navy);
+  transition:
+    color 0.25s var(--ab-ease),
+    padding-inline-start 0.35s var(--ab-ease);
+}
+
+.abDiscRow:hover,
+.abDiscRow.is-active {
+  color: var(--ab-orange);
+  padding-inline-start: 10px;
+}
+
+.abDiscNum {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--ab-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.abDiscMain h3 {
+  margin: 0 0 8px;
+  font-size: clamp(28px, 3.8vw, 56px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+}
+
+.abDiscMain p {
+  margin: 0;
+  max-width: 56ch;
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.5;
+  color: var(--ab-muted);
+}
+
+.abDiscMobilePreview {
+  display: none;
+  grid-column: 1 / -1;
+  margin-top: 18px;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--ab-navy);
+}
+
+.abDiscMobilePreview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.abFloatPreview {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 340px;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--ab-navy);
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0;
+  transition: opacity 0.3s var(--ab-ease);
+  box-shadow: 0 24px 60px rgba(9, 17, 34, 0.28);
+}
+
+.abFloatPreview.is-visible {
+  opacity: 1;
+}
+
+.abFloatPreview video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* SECTION 09 — FINAL CALL TO ACTION */
+.abClose {
+  background: var(--ab-navy);
+  color: #ffffff;
+  padding: clamp(96px, 12vw, 176px) 0 clamp(80px, 9vw, 132px);
+}
+
+.abCloseInner {
+  max-width: 960px;
+}
+
+.abClose h2 {
+  margin: 0;
+  font-size: clamp(40px, 6.2vw, 98px);
+  font-weight: 640;
+  letter-spacing: -0.055em;
+  line-height: 0.96;
+  color: #ffffff;
+}
+
+.abClose p {
+  margin: clamp(24px, 3vw, 36px) 0 0;
+  max-width: 52ch;
+  font-size: clamp(18px, 1.5vw, 22px);
+  line-height: 1.55;
+  color: #b4bfd2;
+}
+
+.abCloseActions {
+  margin-top: clamp(32px, 4vw, 48px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 28px;
+}
+
+.abBtnPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 30px;
+  border-radius: 999px;
+  background: var(--ab-orange);
+  color: var(--ab-navy);
+  font-size: 16.5px;
+  font-weight: 700;
+  transition:
+    background 0.25s var(--ab-ease),
+    color 0.25s var(--ab-ease),
+    transform 0.2s var(--ab-ease);
+}
+
+.abBtnPrimary:hover {
+  background: #ffffff;
+  color: var(--ab-navy);
+}
+
+.abBtnSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16.5px;
+  font-weight: 600;
+  color: #ffffff;
+  padding-bottom: 5px;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.42);
+  transition:
+    color 0.25s var(--ab-ease),
+    border-color 0.25s var(--ab-ease);
+}
+
+.abBtnSecondary:hover {
+  color: var(--ab-orange);
+  border-color: var(--ab-orange);
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .abStatementText {
+    max-width: 100%;
+  }
+
+  .abLeaderCard {
+    flex: 0 0 calc((min(92vw, 1440px) - 24px) / 2.15);
+  }
+
+  .abBelieveHead {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .abFloatPreview {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .abCultureGrid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+
+  .abDiscMobilePreview {
+    display: block;
+  }
+
+  .abDiscRow:hover,
+  .abDiscRow.is-active {
+    padding-inline-start: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .abLeaderCard {
+    flex: 0 0 82vw;
+    min-width: 0;
+  }
+
+  .abAccTrigger {
+    grid-template-columns: 36px minmax(0, 1fr) 28px;
+    gap: 12px 14px;
+  }
+
+  .abAccPanelInner p {
+    padding-left: 50px;
+  }
+
+  .abDiscRow {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 10px 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .abHero {
+    padding-top: 112px;
+  }
+
+  .abAccPanelInner p {
+    padding-left: 0;
+  }
+
+  .abCloseActions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .abBtnPrimary {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .abPage.abMotion [data-ab-reveal],
+  .abPage.abMotion .abMaskInner,
+  .abPage.abMotion .abShowreelFrame,
+  .abPage.abMotion .abCultureMedia .abSquareVideo {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+
+  .abPage.abMotion .abStatementText:not(.is-in) .abToneLine {
+    color: var(--ab-navy) !important;
+  }
+
+  .abLeaderMedia img,
+  .abAccPanel,
+  .abAccIcon,
+  .abBtnPrimary {
+    transition: none !important;
+  }
+}

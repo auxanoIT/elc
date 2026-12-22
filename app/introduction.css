@@ -1,0 +1,92 @@
+.intro {
+  width: min(75%, 1360px);
+  margin: auto;
+  padding: clamp(76px, 9vw, 160px) 0;
+}
+.intro h2 {
+  text-align: center;
+  font-size: clamp(29px, 3.05vw, 55px);
+  letter-spacing: -0.055em;
+  margin: 0 0 clamp(30px, 3.5vw, 65px);
+}
+.intro .statement {
+  font-size: clamp(36px, 4.38vw, 80px);
+  font-weight: 540;
+  line-height: 1.105;
+  letter-spacing: -0.055em;
+  color: var(--ink);
+  max-width: none;
+  margin: 0;
+  text-wrap: pretty;
+  view-timeline: --statement block;
+}
+.statement .accent {
+  color: var(--orange);
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .statement span {
+      animation: ink-in linear backwards;
+      animation-timeline: --statement;
+      animation-range: cover calc(2% + var(--start)) cover
+        calc(14% + var(--start));
+    }
+  }
+}
+@keyframes ink-in {
+  from {
+    color: #a2a9b3;
+  }
+}
+.intro-story {
+  max-width: 620px;
+  width: 65%;
+  margin: clamp(36px, 4.2vw, 72px) 0 0 auto;
+}
+.intro-story p {
+  margin: 0 0 26px;
+  color: var(--ink);
+  font-size: clamp(18px, 1.45vw, 24px);
+  line-height: 1.55;
+}
+.intro-story a {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 26px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition:
+    background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.intro-story a svg {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.intro-story a:hover {
+  background: var(--orange);
+  color: var(--ink);
+  transform: translateY(-2px);
+}
+.intro-story a:hover svg {
+  transform: translate(2px, -2px);
+}
+@media (max-width: 760px) {
+  .intro {
+    width: 88%;
+  }
+  .intro-story {
+    width: 100%;
+  }
+  .intro .statement {
+    font-size: clamp(31px, 8.1vw, 46px);
+  }
+  .intro h2 {
+    font-size: clamp(25px, 6.2vw, 34px);
+  }
+}

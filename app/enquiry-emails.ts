@@ -488,15 +488,15 @@ export function buildClientConfirmationEmail(
           <tr>
             <td width="34" valign="top" style="padding:0 0 14px;font-size:14px;font-weight:700;color:#FF6B35;">01</td>
             <td valign="top" style="padding:0 0 14px;">
-              <div style="font-size:15px;font-weight:700;color:#091122;margin-bottom:2px;">Senior review within 1 business day</div>
-              <div style="font-size:14px;line-height:1.55;color:#526077;">The relevant strategy, design, AI, or engineering lead reviews your brief and business goals.</div>
+              <div style="font-size:15px;font-weight:700;color:#091122;margin-bottom:2px;">Immediate senior review</div>
+              <div style="font-size:14px;line-height:1.55;color:#526077;">The relevant strategy, design, AI, or engineering lead is reviewing your brief and business goals right away.</div>
             </td>
           </tr>
           <tr>
             <td width="34" valign="top" style="padding:0 0 14px;font-size:14px;font-weight:700;color:#FF6B35;">02</td>
             <td valign="top" style="padding:0 0 14px;">
-              <div style="font-size:15px;font-weight:700;color:#091122;margin-bottom:2px;">Focused first conversation</div>
-              <div style="font-size:14px;line-height:1.55;color:#526077;">We’ll reach out via ${escapeHtml(channelLine)} with clear questions and next steps.</div>
+              <div style="font-size:15px;font-weight:700;color:#091122;margin-bottom:2px;">Prompt first conversation</div>
+              <div style="font-size:14px;line-height:1.55;color:#526077;">We’ll reach out promptly via ${escapeHtml(channelLine)} with clear questions and next steps.</div>
             </td>
           </tr>
           <tr>
@@ -573,8 +573,8 @@ export function buildClientConfirmationEmail(
     `- Preferred Channel: ${channelLine}`,
     "",
     "WHAT HAPPENS NEXT",
-    "01. Senior review within 1 business day — the relevant strategy, design, AI, or engineering lead reviews your brief.",
-    `02. Focused first conversation — we'll reach out via ${channelLine} with clear questions and next steps.`,
+    "01. Immediate senior review — the relevant strategy, design, AI, or engineering lead is reviewing your brief and business goals right away.",
+    `02. Prompt first conversation — we'll reach out promptly via ${channelLine} with clear questions and next steps.`,
     "03. Tailored scope & proposal — we prepare a structured roadmap, timeline, and investment estimate.",
     "",
     "Need to share additional context or speak sooner?",

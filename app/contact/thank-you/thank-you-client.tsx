@@ -59,8 +59,8 @@ export default function ThankYouClient() {
           </h1>
           <p className="thankYouLead">
             {receipt?.company
-              ? `We’ve received your project brief for ${receipt.company}. Our team will review your goals and reach out via your preferred channel within one business day.`
-              : "Your project brief has been received. Our team will review your goals and follow up within one business day."}
+              ? `We’ve received your project brief for ${receipt.company}. Our team is already reviewing your goals and will reach out promptly via your preferred channel.`
+              : "Your project brief has been received. Our team is already reviewing your goals and will reach out promptly via your preferred channel."}
           </p>
           {(receipt?.reference || receipt?.local) && (
             <div className="thankYouMeta">
@@ -115,16 +115,16 @@ export default function ThankYouClient() {
             <span>01</span>
             <h3>Senior review</h3>
             <p>
-              The relevant product, AI, engineering or creative leads review
-              your answers before getting in touch.
+              Your brief is already with the relevant product, AI, engineering
+              or creative leads so they can review your goals right away.
             </p>
           </article>
           <article>
             <span>02</span>
-            <h3>Tailored response</h3>
+            <h3>Fast, tailored response</h3>
             <p>
-              Within one business day, we reply via your chosen channel with
-              honest fit guidance and suggested next steps.
+              We’ll reach out promptly via your chosen channel with honest fit
+              guidance and clear next steps.
             </p>
           </article>
           <article>

@@ -25,14 +25,25 @@ async function run() {
   }
   Object.assign(process.env, {
     RESEND_API_KEY: "mock",
-    ENQUIRY_FROM: "agency@example.test",
+    ENQUIRY_FROM: "Nobizara <agency@example.test>",
     ENQUIRY_TO: "inbox@example.test",
+    TURNSTILE_SECRET_KEY: "mock-turnstile-secret",
     SANITY_PROJECT_ID: "mock",
   });
-  let sent,
-    fail = false;
+  let sentEmails = [];
+  let fail = false;
   global.fetch = async (u, opts) => {
-    if (String(u).startsWith("https://mock.api.sanity.io/"))
+    const urlStr = String(u);
+    if (urlStr === "https://challenges.cloudflare.com/turnstile/v0/siteverify") {
+      const params = new URLSearchParams(String(opts.body));
+      const token = params.get("response");
+      return Response.json(
+        token === "valid-turnstile-token"
+          ? { success: true }
+          : { success: false, "error-codes": ["invalid-input-response"] },
+      );
+    }
+    if (urlStr.startsWith("https://mock.api.sanity.io/"))
       return Response.json({
         result: [
           {
@@ -44,51 +55,103 @@ async function run() {
           },
         ],
       });
-    assert.equal(String(u), "https://api.resend.com/emails");
-    sent = JSON.parse(opts.body);
+    assert.equal(urlStr, "https://api.resend.com/emails");
+    sentEmails.push(JSON.parse(opts.body));
     return fail
       ? Response.json(
           { message: "rejected", name: "validation_error" },
           { status: 422 },
         )
-      : Response.json({ id: "test-id" });
+      : Response.json({ id: "test-id-" + sentEmails.length });
   };
   const { POST } = await import(source("app/api/enquiry/route"));
   const { articles, topic } = await import(source("app/editorial"));
-  const { budgets, timing } = await import(source("app/brief"));
-  const submit = (email) =>
-    POST(
+  const {
+    budgets,
+    timing,
+    authorityOptions,
+    companySizes,
+  } = await import(source("app/brief"));
+  const submit = (email, turnstileToken = "valid-turnstile-token") => {
+    const params = new URLSearchParams({
+      services: '["enterprise-websites"]',
+      dynamicAnswers: JSON.stringify({
+        digital_stage: "Brand-new build from scratch",
+        digital_scope: "Corporate / marketing website",
+      }),
+      industry: "Technology & SaaS",
+      name: "QA Tester",
+      role: "Head of Digital",
+      authority: authorityOptions[0],
+      company: "Example Corp",
+      companySize: companySizes[2],
+      email,
+      phone: "+234 816 079 9990",
+      goals:
+        "Rebuild our corporate website to improve qualified enterprise leads and conversion speed.",
+      country: "Nigeria",
+      audience: "B2B procurement leaders in Nigeria",
+      budget: budgets[2],
+      timeline: timing[1],
+      preference: "Email",
+      consent: "on",
+    });
+    if (turnstileToken !== null) {
+      params.set("cf-turnstile-response", turnstileToken);
+    }
+    return POST(
       new Request("http://localhost/api/enquiry", {
         method: "POST",
-        body: new URLSearchParams({
-          services: '["enterprise-websites"]',
-          name: "QA",
-          company: "Example",
-          email,
-          goals: "Test integrations",
-          country: "NG",
-          audience: "B2B",
-          budget: budgets[0],
-          timeline: timing[0],
-          preference: "Email",
-          consent: "on",
-        }),
+        body: params,
       }),
     );
+  };
+
+  const missingTokenRes = await submit("review@example.test", null);
+  assert.equal(missingTokenRes.status, 400);
+  assert.equal((await missingTokenRes.json()).field, "turnstile");
+
+  const badTokenRes = await submit("review@example.test", "bad-token");
+  assert.equal(badTokenRes.status, 403);
+  assert.equal((await badTokenRes.json()).field, "turnstile");
+
   assert.equal((await submit("invalid")).status, 400);
-  assert.equal((await submit("review@example.test")).status, 200);
-  assert.deepEqual([sent.reply_to].flat(), ["review@example.test"]);
-  assert(sent.text.includes("Enterprise websites"));
+
+  sentEmails = [];
+  const okRes = await submit("review@example.test");
+  assert.equal(okRes.status, 200);
+  const okBody = await okRes.json();
+  assert.equal(okBody.ok, true);
+  assert.equal(okBody.confirmationSent, true);
+  assert.equal(sentEmails.length, 2);
+
+  const [adminEmail, clientEmail] = sentEmails;
+  assert.deepEqual([adminEmail.to].flat(), ["inbox@example.test"]);
+  assert.deepEqual([adminEmail.reply_to].flat(), ["review@example.test"]);
+  assert(adminEmail.html.includes("nobizara-white.png"));
+  assert(adminEmail.html.includes("Enterprise websites"));
+  assert(adminEmail.html.includes("NBZ-"));
+  assert(adminEmail.text.includes("Enterprise websites"));
+
+  assert.deepEqual([clientEmail.to].flat(), ["review@example.test"]);
+  assert.deepEqual([clientEmail.reply_to].flat(), ["inbox@example.test"]);
+  assert(clientEmail.html.includes("We’ve received your brief, QA."));
+  assert(clientEmail.text.includes("Hi QA,"));
+  assert(clientEmail.html.includes("nobizara-white.png"));
+  assert(clientEmail.html.includes("Enterprise websites"));
+  assert(clientEmail.html.includes("wa.me/2348160799990"));
+
   assert.equal((await submit("review@example.test")).status, 429);
   fail = true;
   assert.equal((await submit("fail@example.test")).status, 502);
+
   const posts = await articles();
   assert.equal(
     topic(posts.find((p) => p.slug === "integration-test")).slug,
     "creative-production",
   );
   console.log(
-    "Passed mocked delivery, failure, validation, throttling and CMS cluster checks.",
+    "Passed Turnstile bot protection, dual-email HTML delivery, failure, validation, throttling and CMS cluster checks.",
   );
 }
 run().catch((e) => {

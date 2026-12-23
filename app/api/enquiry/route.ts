@@ -1,6 +1,11 @@
 import { Resend } from "resend";
 import { mkdir, writeFile } from "node:fs/promises";
 import { pages } from "../../data";
+import { SITE_EMAIL } from "../../site";
+import {
+  buildAdminEnquiryEmail,
+  buildClientConfirmationEmail,
+} from "../../enquiry-emails";
 import {
   authorityOptions,
   budgetFundingOptions,
@@ -21,6 +26,35 @@ import {
 
 const attempts = new Map<string, number>();
 
+async function verifyTurnstile(
+  token: string,
+  remoteIp: string,
+  secret: string,
+): Promise<boolean> {
+  try {
+    const body = new URLSearchParams({
+      secret,
+      response: token,
+      idempotency_key: crypto.randomUUID(),
+    });
+    if (remoteIp) body.set("remoteip", remoteIp);
+
+    const res = await fetch(
+      "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+      {
+        method: "POST",
+        body,
+        signal: AbortSignal.timeout(8000),
+      },
+    );
+    if (!res.ok) return false;
+    const json = (await res.json()) as { success?: boolean };
+    return json.success === true;
+  } catch {
+    return false;
+  }
+}
+
 export async function POST(r: Request) {
   const bad = (error = "Please check your submission and try again.", field?: string) =>
     Response.json({ error, field }, { status: 400 });
@@ -34,6 +68,38 @@ export async function POST(r: Request) {
   if (String(data.get("fax") || "").trim()) return bad();
   if (!data.get("consent")) {
     return bad("Please confirm consent before submitting your brief.", "consent");
+  }
+
+  const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
+  if (turnstileSecret) {
+    const turnstileToken = String(
+      data.get("cf-turnstile-response") || "",
+    ).trim();
+    if (!turnstileToken) {
+      return bad(
+        "Please complete the human verification check before submitting.",
+        "turnstile",
+      );
+    }
+    const remoteIp =
+      r.headers.get("cf-connecting-ip") ||
+      r.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+      "";
+    const verified = await verifyTurnstile(
+      turnstileToken,
+      remoteIp,
+      turnstileSecret,
+    );
+    if (!verified) {
+      return Response.json(
+        {
+          error:
+            "Human verification failed or expired. Please try the check again.",
+          field: "turnstile",
+        },
+        { status: 403 },
+      );
+    }
   }
 
   const isQuickBrief = String(data.get("quickBrief") || "") === "1";
@@ -209,13 +275,11 @@ export async function POST(r: Request) {
     created: new Date().toISOString(),
   };
 
-  const {
-    RESEND_API_KEY: key,
-    ENQUIRY_FROM: from,
-    ENQUIRY_TO: to,
-  } = process.env;
+  const key = process.env.RESEND_API_KEY;
+  const from = process.env.ENQUIRY_FROM || `Nobizara <${SITE_EMAIL}>`;
+  const to = process.env.ENQUIRY_TO || SITE_EMAIL;
 
-  if (!key || !from || !to) {
+  if (!key) {
     if (
       process.env.NODE_ENV === "production" &&
       process.env.LOCAL_PREVIEW !== "1"
@@ -249,49 +313,54 @@ export async function POST(r: Request) {
   }
   attempts.set(values.email, now + 60000);
 
-  const tierTag = qualification.tier.startsWith("Priority")
-    ? "PRIORITY"
-    : qualification.tier.startsWith("Qualified")
-      ? "QUALIFIED"
-      : "EXPLORATORY";
-
-  const dynamicLines = activeQuestions
+  const dynamicItems = activeQuestions
     .filter((q) => dynamicAnswers[q.id])
-    .map((q) => `${q.label} — ${dynamicAnswers[q.id]}`);
+    .map((q) => ({ label: q.label, value: dynamicAnswers[q.id] }));
 
-  const emailLines = [
-    `REFERENCE: ${reference}`,
-    `LEAD SCORE: ${qualification.score}/100 (${qualification.tier})`,
-    `ASSESSMENT: ${qualification.summary}`,
-    `SIGNALS: ${qualification.signals.join(" · ")}`,
-    "----------------------------------------",
-    `Services — ${selectedServices}`,
-    ...dynamicLines,
-    ...fields
-      .filter((k) => values[k])
-      .map((k) => `${k} — ${values[k]}`),
-  ];
+  const adminEmail = buildAdminEnquiryEmail({
+    reference,
+    qualification,
+    selectedServices,
+    values,
+    dynamicItems,
+    submittedAt: brief.created,
+    isQuickBrief,
+  });
 
-  let timeoutId: ReturnType<typeof setTimeout> | undefined;
+  const clientEmail = buildClientConfirmationEmail({
+    reference,
+    name: values.name,
+    company: values.company,
+    selectedServices,
+    timeline: values.timeline,
+    preference: values.preference,
+    callWindow: values.callWindow || undefined,
+    replyEmail: to,
+  });
+
+  const resend = new Resend(key);
+
+  let adminTimeoutId: ReturnType<typeof setTimeout> | undefined;
   try {
-    const sendPromise = new Resend(key).emails.send({
+    const sendPromise = resend.emails.send({
       from,
       to,
       replyTo: values.email,
-      subject: `[${tierTag} · ${qualification.score}] ${reference} — ${values.company} · ${selectedServices.slice(0, 70)}`,
-      text: emailLines.join("\n\n"),
+      subject: adminEmail.subject,
+      html: adminEmail.html,
+      text: adminEmail.text,
     });
     const timeoutPromise = new Promise<never>((_, reject) => {
-      timeoutId = setTimeout(() => reject(new Error("Email send timed out")), 10000);
+      adminTimeoutId = setTimeout(
+        () => reject(new Error("Email send timed out")),
+        10000,
+      );
     });
-    const { error, data: result } = await Promise.race([sendPromise, timeoutPromise]);
+    const { error, data: result } = await Promise.race([
+      sendPromise,
+      timeoutPromise,
+    ]);
     if (error || !result?.id) throw Error();
-    return Response.json({
-      ok: true,
-      local: false,
-      reference,
-      tier: qualification.tier,
-    });
   } catch {
     attempts.delete(values.email);
     return Response.json(
@@ -299,6 +368,42 @@ export async function POST(r: Request) {
       { status: 502 },
     );
   } finally {
-    if (timeoutId) clearTimeout(timeoutId);
+    if (adminTimeoutId) clearTimeout(adminTimeoutId);
   }
+
+  let confirmationSent = false;
+  let clientTimeoutId: ReturnType<typeof setTimeout> | undefined;
+  try {
+    const clientSendPromise = resend.emails.send({
+      from,
+      to: values.email,
+      replyTo: to,
+      subject: clientEmail.subject,
+      html: clientEmail.html,
+      text: clientEmail.text,
+    });
+    const clientTimeoutPromise = new Promise<never>((_, reject) => {
+      clientTimeoutId = setTimeout(
+        () => reject(new Error("Confirmation send timed out")),
+        8000,
+      );
+    });
+    const { error, data: result } = await Promise.race([
+      clientSendPromise,
+      clientTimeoutPromise,
+    ]);
+    confirmationSent = !error && Boolean(result?.id);
+  } catch {
+    confirmationSent = false;
+  } finally {
+    if (clientTimeoutId) clearTimeout(clientTimeoutId);
+  }
+
+  return Response.json({
+    ok: true,
+    local: false,
+    reference,
+    tier: qualification.tier,
+    confirmationSent,
+  });
 }

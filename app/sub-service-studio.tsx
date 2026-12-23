@@ -14,6 +14,7 @@ import type { Post } from "./editorial";
 import ServiceExploreBroadsheet from "./service-explore-broadsheet";
 import ServicePillarsMonoliths from "./service-pillars-monoliths";
 import type { PillarVisualConfig, SubServiceExtra } from "./sub-service-content";
+import { TurnstileWidget, isTurnstileEnabled } from "./turnstile";
 import "./sub-service-studio.css";
 
 type PillarInfo = {
@@ -54,6 +55,8 @@ export default function SubServiceStudio({
 }) {
   const [formState, setFormState] = useState<"" | "sending" | "sent" | "local" | "error">("");
   const [errorMsg, setErrorMsg] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileReset, setTurnstileReset] = useState(0);
 
   return (
     <main className="subPage">
@@ -190,12 +193,22 @@ export default function SubServiceStudio({
                     e.preventDefault();
                     const form = e.currentTarget;
                     if (!form.reportValidity()) return;
+                    if (isTurnstileEnabled && !turnstileToken) {
+                      setErrorMsg(
+                        "Please complete the human verification check before submitting.",
+                      );
+                      setFormState("error");
+                      return;
+                    }
                     setFormState("sending");
                     setErrorMsg("");
                     const d = new FormData(form);
                     d.set("quickBrief", "1");
                     d.set("services", JSON.stringify([sub.slug]));
                     d.set("preference", "Email");
+                    if (turnstileToken) {
+                      d.set("cf-turnstile-response", turnstileToken);
+                    }
                     let source = document.referrer
                       ? new URL(document.referrer).pathname
                       : location.pathname;
@@ -215,6 +228,10 @@ export default function SubServiceStudio({
                       }
                       setFormState(json.local ? "local" : "sent");
                     } catch {
+                      if (turnstileToken || isTurnstileEnabled) {
+                        setTurnstileToken("");
+                        setTurnstileReset((n) => n + 1);
+                      }
                       setFormState("error");
                     }
                   }}
@@ -281,6 +298,26 @@ export default function SubServiceStudio({
                       respond to my enquiry.
                     </span>
                   </label>
+
+                  <TurnstileWidget
+                    theme="light"
+                    action="quick_brief"
+                    resetKey={turnstileReset}
+                    onToken={(token) => {
+                      setTurnstileToken(token);
+                      if (token && formState === "error") {
+                        setFormState("");
+                        setErrorMsg("");
+                      }
+                    }}
+                    onExpire={() => setTurnstileToken("")}
+                    onError={() => {
+                      setTurnstileToken("");
+                      setErrorMsg(
+                        "Verification check could not load. Please refresh or try again.",
+                      );
+                    }}
+                  />
 
                   {formState === "error" && (
                     <p className="subFormError" role="alert">

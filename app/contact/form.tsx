@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight, ChevronDown, X } from "lucide-react";
 import { sectors } from "../sectors";
 import { pages, pillars, services } from "../data";
+import { TurnstileWidget, isTurnstileEnabled } from "../turnstile";
 import {
   authorityOptions,
   budgetFundingOptions,
@@ -91,6 +92,8 @@ export default function Brief({
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileReset, setTurnstileReset] = useState(0);
 
   const formRef = useRef<HTMLFormElement>(null);
   const honeypotRef = useRef<HTMLInputElement>(null);
@@ -271,6 +274,10 @@ export default function Brief({
         next.consent =
           "Please confirm consent so our team can review and respond to your brief.";
       }
+      if (isTurnstileEnabled && !turnstileToken) {
+        next.turnstile =
+          "Please complete the human verification check before sending.";
+      }
     }
 
     return next;
@@ -324,6 +331,9 @@ export default function Brief({
     fd.set("fax", honeypotRef.current?.value || "");
     fd.set("consent", values.consent ? "on" : "");
     fd.set("services", JSON.stringify(selected));
+    if (turnstileToken) {
+      fd.set("cf-turnstile-response", turnstileToken);
+    }
 
     const scopedDynamic: Record<string, string> = {};
     for (const q of activeDynamicQuestions) {
@@ -350,6 +360,10 @@ export default function Brief({
       const payload = await res.json().catch(() => ({}));
 
       if (!res.ok) {
+        if (turnstileToken || isTurnstileEnabled) {
+          setTurnstileToken("");
+          setTurnstileReset((n) => n + 1);
+        }
         if (payload?.field) {
           setErrors({ [payload.field]: payload.error || "Please check this field." });
         }
@@ -382,6 +396,10 @@ export default function Brief({
 
       router.push("/contact/thank-you");
     } catch {
+      if (turnstileToken || isTurnstileEnabled) {
+        setTurnstileToken("");
+        setTurnstileReset((n) => n + 1);
+      }
       setFormError(
         "Network error while sending your brief. Your answers are still saved here — please try again.",
       );
@@ -1266,6 +1284,29 @@ export default function Brief({
           {errors.consent && (
             <span className="fieldError" role="alert">
               {errors.consent}
+            </span>
+          )}
+          <TurnstileWidget
+            theme="light"
+            action="contact_brief"
+            resetKey={turnstileReset}
+            onToken={(token) => {
+              setTurnstileToken(token);
+              if (token) clearError("turnstile");
+            }}
+            onExpire={() => setTurnstileToken("")}
+            onError={() => {
+              setTurnstileToken("");
+              setErrors((prev) => ({
+                ...prev,
+                turnstile:
+                  "Verification check could not load. Please refresh or try again.",
+              }));
+            }}
+          />
+          {errors.turnstile && (
+            <span className="fieldError" role="alert">
+              {errors.turnstile}
             </span>
           )}
         </fieldset>

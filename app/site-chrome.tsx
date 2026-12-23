@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { Phone } from "lucide-react";
 import { Header, Logo } from "./ui";
+import { TawkWidget } from "./tawk-widget";
 import type { Entry } from "./guide";
 
 export function SiteChrome({
@@ -120,6 +121,7 @@ export function SiteChrome({
           </a>
         </div>
       </footer>
+      <TawkWidget />
     </>
   );
 }

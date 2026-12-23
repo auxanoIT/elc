@@ -2,6 +2,7 @@ import { pillars, services, url } from "./data";
 import {
   DEFAULT_OG_IMAGE,
   SITE_DESCRIPTION,
+  SITE_EMAIL,
   SITE_NAME,
   SITE_PHONE,
   SITE_TAGLINE,
@@ -32,7 +33,7 @@ export const HOME_FAQS: readonly (readonly [string, string])[] = [
   ],
   [
     "How can I start a project or contact Nobizara?",
-    "You can submit a brief at https://nobizara.com/contact, call us directly on +234 816 079 9990, or chat on WhatsApp at https://wa.me/2348160799990 to scope your goals, timeline, and budget.",
+    "You can submit a brief at https://nobizara.com/contact, email admin@nobizara.com, call us directly on +234 816 079 9990 (08160799990), or chat on WhatsApp at https://wa.me/2348160799990 to scope your goals, timeline, and budget.",
   ],
 ];
 
@@ -50,11 +51,13 @@ export function organizationNode() {
       url: absUrl("/brand/nobizara.svg"),
     },
     image: absUrl(DEFAULT_OG_IMAGE),
+    email: SITE_EMAIL,
     telephone: SITE_PHONE,
     sameAs: [SITE_WHATSAPP],
     contactPoint: [
       {
         "@type": "ContactPoint",
+        email: SITE_EMAIL,
         telephone: SITE_PHONE,
         contactType: "sales",
         areaServed: "Worldwide",
@@ -62,6 +65,7 @@ export function organizationNode() {
       },
       {
         "@type": "ContactPoint",
+        email: SITE_EMAIL,
         url: SITE_WHATSAPP,
         contactType: "customer support",
         areaServed: "Worldwide",

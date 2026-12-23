@@ -4,6 +4,7 @@ import { articles, projects } from "../editorial";
 import { HOME_FAQS } from "../schema";
 import {
   SITE_DESCRIPTION,
+  SITE_EMAIL,
   SITE_NAME,
   SITE_PHONE,
   SITE_TAGLINE,
@@ -22,7 +23,8 @@ export async function GET() {
     "",
     `- Canonical URL: ${SITE_URL}`,
     `- Location: Nigeria (West Africa Time, serving Nigeria, Africa, UK, US & worldwide)`,
-    `- Phone: ${SITE_PHONE}`,
+    `- Email: ${SITE_EMAIL}`,
+    `- Phone: ${SITE_PHONE} (08160799990)`,
     `- WhatsApp: ${SITE_WHATSAPP}`,
     `- Contact Form: ${SITE_URL}/contact`,
     `- Concise Index: ${SITE_URL}/llms.txt`,

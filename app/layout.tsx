@@ -9,6 +9,7 @@ import { aboutTeam } from "./about-data";
 import {
   DEFAULT_OG_IMAGE,
   SITE_DESCRIPTION,
+  SITE_EMAIL,
   SITE_NAME,
   SITE_URL,
   absUrl,
@@ -293,7 +294,7 @@ export default async function Layout({
         <SiteChrome
           entries={entries}
           expertiseLinks={expertiseLinks}
-          contactEmail={process.env.CONTACT_EMAIL}
+          contactEmail={SITE_EMAIL}
           officeAddress={process.env.OFFICE_ADDRESS || "Nigeria · WAT"}
           year={new Date().getFullYear()}
         >

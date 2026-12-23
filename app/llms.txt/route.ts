@@ -3,6 +3,7 @@ import { pillars, services, url } from "../data";
 import { articles, projects } from "../editorial";
 import {
   SITE_DESCRIPTION,
+  SITE_EMAIL,
   SITE_NAME,
   SITE_PHONE,
   SITE_TAGLINE,
@@ -21,7 +22,8 @@ export async function GET() {
     "",
     `- Website: ${SITE_URL}`,
     `- Location: Nigeria (West Africa Time, serving worldwide)`,
-    `- Phone: ${SITE_PHONE}`,
+    `- Email: ${SITE_EMAIL}`,
+    `- Phone: ${SITE_PHONE} (08160799990)`,
     `- WhatsApp: ${SITE_WHATSAPP}`,
     `- Project Brief: ${SITE_URL}/contact`,
     `- Full Knowledge Base: ${SITE_URL}/llms-full.txt`,

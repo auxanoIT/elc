@@ -1,11 +1,11 @@
 import "@fontsource-variable/dm-sans";
-import "./style.css";
-import "./closing.css";
-import { SiteChrome } from "./site-chrome";
-import { articles, projects } from "./editorial";
-import { pillars, services, pages, url, serviceUrl } from "./data";
-import { sectors } from "./sectors";
-import { aboutTeam } from "./about-data";
+import "../style.css";
+import "../closing.css";
+import { SiteChrome } from "../site-chrome";
+import { articles, extractBodyHeadings, projects } from "../editorial";
+import { pillars, services, pages, url, serviceUrl } from "../data";
+import { sectors } from "../sectors";
+import { aboutTeam } from "../about-data";
 import {
   DEFAULT_OG_IMAGE,
   SITE_DESCRIPTION,
@@ -13,8 +13,8 @@ import {
   SITE_NAME,
   SITE_URL,
   absUrl,
-} from "./site";
-import type { Entry } from "./guide-engine";
+} from "../site";
+import type { Entry } from "../guide-engine";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -250,7 +250,7 @@ export default async function Layout({
       summary: p.intro,
       kind: "Insight",
       related: serviceUrl(p.service),
-      keywords: `${p.slug} ${p.service} ${p.seo?.targetKeyword || ""} ${(p.keyTakeaways || []).join(" ")} ${p.sections.map((s) => s.heading).join(" ")}`,
+      keywords: `${p.slug} ${p.service} ${p.seo?.targetKeyword || ""} ${(p.keyTakeaways || []).join(" ")} ${p.sections.map((s) => s.heading).join(" ")} ${extractBodyHeadings(p.body).map((h) => h.text).join(" ")}`,
       actionLabel: "Read insight",
       priority: 4,
     })),

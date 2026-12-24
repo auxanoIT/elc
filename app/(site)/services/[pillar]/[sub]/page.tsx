@@ -1,15 +1,15 @@
 import { notFound, permanentRedirect } from "next/navigation";
-import { Json } from "../../../blocks";
-import { pillars, services, url } from "../../../data";
-import { articles, topic } from "../../../editorial";
+import { Json } from "../../../../blocks";
+import { pillars, services, url } from "../../../../data";
+import { articles, topic } from "../../../../editorial";
 import {
   getSubServiceFAQs,
   pillarVisuals,
   subServiceExtras,
-} from "../../../sub-service-content";
-import SubServiceStudio from "../../../sub-service-studio";
-import { ORG_ID } from "../../../schema";
-import { SITE_URL, absUrl } from "../../../site";
+} from "../../../../sub-service-content";
+import SubServiceStudio from "../../../../sub-service-studio";
+import { ORG_ID } from "../../../../schema";
+import { SITE_URL, absUrl } from "../../../../site";
 
 export const revalidate = 300;
 

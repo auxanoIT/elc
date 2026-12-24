@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { aboutMedia, aboutTeam } from "./about-data";
 import { caseStudySpecs } from "./case-study-data";
 import { pillars, services, url } from "./data";
-import { articles, projects } from "./editorial";
+import { articles, extractBodyImages, projects } from "./editorial";
 import { isPillarSlug, pillarContent } from "./pillar-content";
 import { sectors } from "./sectors";
 import { DEFAULT_OG_IMAGE, absUrl } from "./site";
@@ -226,7 +226,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: lastMod,
       changeFrequency: "monthly",
       priority: post.clusterRole === "pillar" ? 0.75 : 0.7,
-      images: dedupeImages([thumb]),
+      images: dedupeImages([thumb, ...extractBodyImages(post.body)]),
     };
   });
 

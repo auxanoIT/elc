@@ -379,10 +379,97 @@ export type PostFaq = {
   question: string;
   answer: string;
 };
+export type BodySpan = {
+  _type?: "span";
+  _key?: string;
+  text: string;
+  marks?: string[];
+};
+export type BodyMarkDef = {
+  _key: string;
+  _type: string;
+  href?: string;
+  openInNewTab?: boolean;
+};
+export type BodyTextBlock = {
+  _type: "block";
+  _key?: string;
+  style?: "normal" | "h2" | "h3" | "blockquote" | string;
+  listItem?: "bullet" | "number";
+  level?: number;
+  children?: BodySpan[];
+  markDefs?: BodyMarkDef[];
+};
+export type BodyImageBlock = {
+  _type: "image";
+  _key?: string;
+  url?: string;
+  alt?: string;
+  caption?: string;
+  layout?: "standard" | "wide";
+  width?: number;
+  height?: number;
+};
+export type BodyCalloutBlock = {
+  _type: "callout";
+  _key?: string;
+  label?: string;
+  text?: string;
+};
+export type BodyBlock = BodyTextBlock | BodyImageBlock | BodyCalloutBlock;
+
+export function extractBodyHeadings(
+  body?: BodyBlock[],
+): { id: string; text: string }[] {
+  if (!Array.isArray(body)) return [];
+  const headings: { id: string; text: string }[] = [];
+  for (const block of body) {
+    if (block?._type === "block" && block.style === "h2") {
+      const text = (block.children || [])
+        .map((c) => (typeof c?.text === "string" ? c.text : ""))
+        .join("")
+        .trim();
+      if (text) {
+        headings.push({ id: `section-${headings.length + 1}`, text });
+      }
+    }
+  }
+  return headings;
+}
+
+export function extractBodyPlainText(body?: BodyBlock[]): string {
+  if (!Array.isArray(body)) return "";
+  const parts: string[] = [];
+  for (const block of body) {
+    if (block?._type === "block" && Array.isArray(block.children)) {
+      const text = block.children
+        .map((c) => (typeof c?.text === "string" ? c.text : ""))
+        .join("")
+        .trim();
+      if (text) parts.push(text);
+    } else if (block?._type === "callout" && typeof block.text === "string") {
+      if (block.label) parts.push(block.label);
+      parts.push(block.text);
+    }
+  }
+  return parts.join(" ").replace(/\s+/g, " ").trim();
+}
+
+export function extractBodyImages(body?: BodyBlock[]): string[] {
+  if (!Array.isArray(body)) return [];
+  return body
+    .filter(
+      (b): b is BodyImageBlock & { url: string } =>
+        b?._type === "image" && typeof b.url === "string" && b.url.length > 0,
+    )
+    .map((b) => b.url);
+}
+
 export type Post = {
   slug: string;
   title: string;
   intro: string;
+  body?: BodyBlock[];
   sections: { heading: string; body: string }[];
   service: string;
   clusterRole?: "pillar" | "cluster";
@@ -530,7 +617,7 @@ export const articles = cache(async () => {
   if (!id || !/^[a-z0-9]+$/.test(id) || !/^[\w-]+$/.test(dataset)) return posts;
   try {
     const q =
-      '*[_type=="agencyPost" && defined(slug.current)]|order(clusterRole desc,_updatedAt desc){"slug":slug.current,title,intro,service,clusterRole,"pillarPostSlug":pillarPost->slug.current,"relatedSlugs":relatedPosts[]->slug.current,"coverImage":coverImage{"url":asset->url,alt},keyTakeaways,sections[]{heading,body},faqs[]{question,answer},author,publishedAt,readTime,featured,seo{metaTitle,metaDescription,targetKeyword}}';
+      '*[_type=="agencyPost" && defined(slug.current)]|order(clusterRole desc,_updatedAt desc){"slug":slug.current,title,intro,service,clusterRole,"pillarPostSlug":pillarPost->slug.current,"relatedSlugs":relatedPosts[]->slug.current,"coverImage":coverImage{"url":asset->url,alt},keyTakeaways,body[]{...,_type=="image"=>{_key,_type,alt,caption,layout,"url":asset->url,"width":asset->metadata.dimensions.width,"height":asset->metadata.dimensions.height}},sections[]{heading,body},faqs[]{question,answer},author,publishedAt,readTime,featured,seo{metaTitle,metaDescription,targetKeyword}}';
     const r = await fetch(
       "https://" +
         id +
@@ -542,7 +629,14 @@ export const articles = cache(async () => {
     );
     if (!r.ok) throw Error();
     const all = new Map(posts.map((p) => [p.slug, p]));
-    for (const p of (await r.json()).result as Post[])
+    for (const p of (await r.json()).result as Post[]) {
+      const validBody = Array.isArray(p?.body) && p.body.length > 0;
+      const validSections =
+        Array.isArray(p?.sections) &&
+        p.sections.length > 0 &&
+        p.sections.every(
+          (s) => typeof s?.heading === "string" && typeof s.body === "string",
+        );
       if (
         p &&
         typeof p.slug === "string" &&
@@ -550,14 +644,12 @@ export const articles = cache(async () => {
         services.some((s) => s.slug === p.service) &&
         typeof p.title === "string" &&
         typeof p.intro === "string" &&
-        Array.isArray(p.sections) &&
-        p.sections.length &&
-        p.sections.every(
-          (s) => typeof s?.heading === "string" && typeof s.body === "string",
-        )
+        (validBody || validSections)
       ) {
         all.set(p.slug, {
           ...p,
+          body: validBody ? p.body : undefined,
+          sections: validSections ? p.sections : [],
           clusterRole: p.clusterRole === "pillar" ? "pillar" : "cluster",
           faqs: Array.isArray(p.faqs)
             ? p.faqs.filter(
@@ -578,6 +670,7 @@ export const articles = cache(async () => {
               : undefined,
         });
       }
+    }
     return [...all.values()];
   } catch {
     console.warn("Sanity unavailable. Serving bundled articles.");

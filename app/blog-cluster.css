@@ -858,18 +858,146 @@
 }
 
 .bcProse h2 {
-  margin: 0 0 14px;
+  margin: 38px 0 14px;
   font-size: clamp(24px, 2.5vw, 32px);
   font-weight: 600;
   letter-spacing: -0.035em;
   line-height: 1.15;
+  scroll-margin-top: 96px;
+}
+
+.bcProse > h2:first-child,
+.bcProse > section:first-child h2 {
+  margin-top: 0;
+}
+
+.bcProse h3 {
+  margin: 28px 0 10px;
+  font-size: clamp(19px, 1.8vw, 23px);
+  font-weight: 620;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  color: var(--bc-navy);
 }
 
 .bcProse p {
-  margin: 0 0 16px;
+  margin: 0 0 18px;
   font-size: 17.5px;
   line-height: 1.68;
   color: #253147;
+}
+
+.bcProse a {
+  color: #b83c10;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+  font-weight: 560;
+}
+
+.bcProse a:hover {
+  color: var(--bc-navy);
+}
+
+.bcProse .bcUnderline {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.bcProse code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--bc-surface);
+  color: var(--bc-navy);
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--bc-border);
+}
+
+.bcProse ul,
+.bcProse ol {
+  margin: 0 0 22px;
+  padding-left: 22px;
+  display: grid;
+  gap: 10px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #253147;
+}
+
+.bcProse li::marker {
+  color: var(--bc-orange);
+  font-weight: 700;
+}
+
+.bcProse blockquote {
+  margin: 28px 0;
+  padding: 20px 24px;
+  border-radius: 12px;
+  background: var(--bc-surface);
+  border-left: 4px solid var(--bc-orange);
+  font-size: 18px;
+  line-height: 1.55;
+  font-weight: 540;
+  color: var(--bc-navy);
+}
+
+.bcInlineFigure {
+  margin: 30px 0;
+}
+
+.bcInlineFigure.isWide {
+  margin: 34px -32px;
+}
+
+.bcInlineFigure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid var(--bc-border);
+  background: var(--bc-surface);
+}
+
+.bcInlineFigure figcaption {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--bc-muted);
+}
+
+.bcCallout {
+  margin: 28px 0;
+  padding: 20px 24px;
+  border-radius: 14px;
+  background: #fff5f1;
+  border: 1px solid #ffd8c7;
+  border-left: 4px solid var(--bc-orange);
+}
+
+.bcCalloutLabel {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b83c10;
+  margin-bottom: 6px;
+}
+
+.bcCallout p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--bc-navy);
+}
+
+@media (max-width: 960px) {
+  .bcInlineFigure.isWide {
+    margin: 28px 0;
+  }
 }
 
 .bcFaqItem {

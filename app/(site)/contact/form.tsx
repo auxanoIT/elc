@@ -3,9 +3,9 @@
 import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight, ChevronDown, X } from "lucide-react";
-import { sectors } from "../sectors";
-import { pages, pillars, services } from "../data";
-import { TurnstileWidget, isTurnstileEnabled } from "../turnstile";
+import { sectors } from "../../sectors";
+import { pages, pillars, services } from "../../data";
+import { TurnstileWidget, isTurnstileEnabled } from "../../turnstile";
 import {
   authorityOptions,
   budgetFundingOptions,
@@ -22,7 +22,7 @@ import {
   validateEmail,
   validatePhoneWithCountryCode,
   validateWebsite,
-} from "../brief";
+} from "../../brief";
 
 const STEP_LABELS = ["Services", "Scope", "Your details", "Review"] as const;
 

@@ -125,10 +125,144 @@ export default defineType({
       description: "Concise bullet highlights displayed before the main sections.",
     }),
     defineField({
-      name: "sections",
-      title: "Article sections",
+      name: "body",
+      title: "Article Body (Google Docs Style)",
       type: "array",
       group: "content",
+      description:
+        "Write directly with headings, bold/italic/underline, links, bullet/numbered lists, quote blocks, callouts, and inline images.",
+      of: [
+        {
+          type: "block",
+          styles: [
+            { title: "Normal", value: "normal" },
+            { title: "Heading 2", value: "h2" },
+            { title: "Heading 3", value: "h3" },
+            { title: "Quote", value: "blockquote" },
+          ],
+          lists: [
+            { title: "Bullet", value: "bullet" },
+            { title: "Numbered", value: "number" },
+          ],
+          marks: {
+            decorators: [
+              { title: "Bold", value: "strong" },
+              { title: "Italic", value: "em" },
+              { title: "Underline", value: "underline" },
+              { title: "Code", value: "code" },
+            ],
+            annotations: [
+              {
+                name: "link",
+                title: "Link",
+                type: "object",
+                fields: [
+                  defineField({
+                    name: "href",
+                    title: "URL",
+                    type: "string",
+                    description:
+                      "Use https://..., mailto:..., tel:..., or an internal path like /contact.",
+                    validation: (rule) =>
+                      rule.required().custom((val) => {
+                        if (!val) return "URL is required.";
+                        return /^(https?:\/\/|mailto:|tel:|\/)/i.test(val)
+                          ? true
+                          : "Start with https://, http://, mailto:, tel:, or /.";
+                      }),
+                  }),
+                  defineField({
+                    name: "openInNewTab",
+                    title: "Open in new tab",
+                    type: "boolean",
+                    initialValue: false,
+                  }),
+                ],
+              },
+            ],
+          },
+        },
+        {
+          type: "image",
+          title: "Image",
+          options: { hotspot: true },
+          fields: [
+            defineField({
+              name: "alt",
+              title: "Alt text (SEO & accessibility)",
+              type: "string",
+              description: "Describe what the image shows for Google and screen readers.",
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: "caption",
+              title: "Caption (optional)",
+              type: "string",
+            }),
+            defineField({
+              name: "layout",
+              title: "Display width",
+              type: "string",
+              initialValue: "standard",
+              options: {
+                list: [
+                  { title: "Standard", value: "standard" },
+                  { title: "Wide", value: "wide" },
+                ],
+                layout: "radio",
+              },
+            }),
+          ],
+        },
+        {
+          name: "callout",
+          title: "Callout Box",
+          type: "object",
+          fields: [
+            defineField({
+              name: "label",
+              title: "Label (optional)",
+              type: "string",
+              description: 'e.g. "Key Insight" or "Pro Tip"',
+            }),
+            defineField({
+              name: "text",
+              title: "Callout text",
+              type: "text",
+              rows: 3,
+              validation: (rule) => rule.required(),
+            }),
+          ],
+          preview: {
+            select: { title: "label", subtitle: "text" },
+            prepare({ title, subtitle }) {
+              return {
+                title: title || "Callout Box",
+                subtitle: subtitle || "",
+              };
+            },
+          },
+        },
+      ],
+      validation: (rule) =>
+        rule.custom((val, context) => {
+          const hasBody = Array.isArray(val) && val.length > 0;
+          const doc = context.document as { sections?: unknown[] } | undefined;
+          const hasSections =
+            Array.isArray(doc?.sections) && doc.sections.length > 0;
+          return hasBody || hasSections
+            ? true
+            : "Add content to Article Body (or Legacy Article Sections).";
+        }),
+    }),
+    defineField({
+      name: "sections",
+      title: "Legacy Article Sections (optional fallback)",
+      type: "array",
+      group: "content",
+      options: { collapsible: true, collapsed: true },
+      description:
+        "Kept for backwards compatibility with older articles. Prefer Article Body above for all new editing.",
       of: [
         {
           name: "section",
@@ -154,7 +288,6 @@ export default defineType({
           },
         },
       ],
-      validation: (rule) => rule.required().min(1),
     }),
     defineField({
       name: "faqs",

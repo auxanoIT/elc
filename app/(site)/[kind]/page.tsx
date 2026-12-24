@@ -1,13 +1,13 @@
-import { Directory, End, Json, Work } from "../blocks";
-import ServicesHub from "../services-hub";
-import AboutStudio from "../about-studio";
-import { BlogClusterHub } from "../blog-cluster";
-import { articles, projects } from "../editorial";
-import { aboutTeam } from "../about-data";
-import { ORG_ID, breadcrumbNode, videoObjectNode } from "../schema";
-import { DEFAULT_OG_IMAGE, SITE_URL, absUrl } from "../site";
-import { ABOUT_VIDEOS, REEL_VIDEOS } from "../video-catalog";
-import { team, pillars, services, markets, url } from "../data";
+import { Directory, End, Json, Work } from "../../blocks";
+import ServicesHub from "../../services-hub";
+import AboutStudio from "../../about-studio";
+import { BlogClusterHub } from "../../blog-cluster";
+import { articles, projects } from "../../editorial";
+import { aboutTeam } from "../../about-data";
+import { ORG_ID, breadcrumbNode, videoObjectNode } from "../../schema";
+import { DEFAULT_OG_IMAGE, SITE_URL, absUrl } from "../../site";
+import { ABOUT_VIDEOS, REEL_VIDEOS } from "../../video-catalog";
+import { team, pillars, services, markets, url } from "../../data";
 import { notFound } from "next/navigation";
 export const revalidate = 60;
 const info: Record<string, string[]> = {

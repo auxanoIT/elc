@@ -1,8 +1,8 @@
 import Brief from "./form";
 import "./contact.css";
-import { Json } from "../blocks";
-import { ORG_ID, breadcrumbNode } from "../schema";
-import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL, absUrl } from "../site";
+import { Json } from "../../blocks";
+import { ORG_ID, breadcrumbNode } from "../../schema";
+import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL, absUrl } from "../../site";
 
 const contactDesc =
   "Tell Nobizara about your goals, timeline and the people you want to reach to receive a clear project scope and estimate.";

@@ -1,15 +1,15 @@
-import { Approach } from "./approach";
-import { Reasons } from "./reasons";
-import { Showcase } from "./showcase";
-import { Json } from "./blocks";
-import { FilmHero } from "./ui";
-import { Industries, Trust, Invitation, StoryImage } from "./closing";
-import { features } from "./features";
-import { reels } from "./reels";
-import { articles } from "./editorial";
-import { Cinema } from "./cinema";
-import { Introduction } from "./introduction";
-import { Clients } from "./clients";
+import { Approach } from "../approach";
+import { Reasons } from "../reasons";
+import { Showcase } from "../showcase";
+import { Json } from "../blocks";
+import { FilmHero } from "../ui";
+import { Industries, Trust, Invitation, StoryImage } from "../closing";
+import { features } from "../features";
+import { reels } from "../reels";
+import { articles } from "../editorial";
+import { Cinema } from "../cinema";
+import { Introduction } from "../introduction";
+import { Clients } from "../clients";
 import {
   HOME_FAQS,
   ORG_ID,
@@ -18,9 +18,9 @@ import {
   organizationNode,
   videoObjectNode,
   websiteNode,
-} from "./schema";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./site";
-import { HERO_SHOWREEL_VIDEO } from "./video-catalog";
+} from "../schema";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "../site";
+import { HERO_SHOWREEL_VIDEO } from "../video-catalog";
 
 export const revalidate = 300;
 

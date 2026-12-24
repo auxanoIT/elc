@@ -1,5 +1,6 @@
 import type { StructureResolver } from "sanity/structure";
 import { pillars, services } from "../app/data";
+import { apiVersion } from "./env";
 
 export const structure: StructureResolver = (S) =>
   S.list()
@@ -18,6 +19,7 @@ export const structure: StructureResolver = (S) =>
             S.documentList()
               .title(`${pillar.name} Cluster`)
               .schemaType("agencyPost")
+              .apiVersion(apiVersion)
               .filter('_type == "agencyPost" && service in $services')
               .params({ services: pillarServices })
               .defaultOrdering([
@@ -34,6 +36,7 @@ export const structure: StructureResolver = (S) =>
           S.documentList()
             .title("Pillar Guides (Cluster Hubs)")
             .schemaType("agencyPost")
+            .apiVersion(apiVersion)
             .filter('_type == "agencyPost" && clusterRole == "pillar"')
             .defaultOrdering([{ field: "_updatedAt", direction: "desc" }]),
         ),
@@ -44,6 +47,7 @@ export const structure: StructureResolver = (S) =>
           S.documentList()
             .title("Supporting Cluster Articles")
             .schemaType("agencyPost")
+            .apiVersion(apiVersion)
             .filter('_type == "agencyPost" && clusterRole != "pillar"')
             .defaultOrdering([{ field: "_updatedAt", direction: "desc" }]),
         ),

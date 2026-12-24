@@ -1,15 +1,20 @@
-import { services, pillars, url, serviceUrl } from "../../data";
-import { articles, projects, topic } from "../../editorial";
-import { CTA, Reading, End, Json } from "../../blocks";
-import { Lab } from "../../ui";
-import { ServicePillar } from "../../creative-studio";
-import CaseStudyStudio from "../../case-study-studio";
-import { ClusterArticleView } from "../../blog-cluster";
-import { caseStudySpecs } from "../../case-study-data";
-import { isPillarSlug, pillarContent } from "../../pillar-content";
-import { ORG_ID, videoObjectNode } from "../../schema";
-import { SITE_URL, absUrl } from "../../site";
-import { IST_SOLAR_VERTICAL_VIDEO } from "../../video-catalog";
+import { services, pillars, url, serviceUrl } from "../../../data";
+import {
+  articles,
+  extractBodyPlainText,
+  projects,
+  topic,
+} from "../../../editorial";
+import { CTA, Reading, End, Json } from "../../../blocks";
+import { Lab } from "../../../ui";
+import { ServicePillar } from "../../../creative-studio";
+import CaseStudyStudio from "../../../case-study-studio";
+import { ClusterArticleView } from "../../../blog-cluster";
+import { caseStudySpecs } from "../../../case-study-data";
+import { isPillarSlug, pillarContent } from "../../../pillar-content";
+import { ORG_ID, videoObjectNode } from "../../../schema";
+import { SITE_URL, absUrl } from "../../../site";
+import { IST_SOLAR_VERTICAL_VIDEO } from "../../../video-catalog";
 import { notFound, permanentRedirect } from "next/navigation";
 export const revalidate = 60;
 type P = { params: Promise<{ kind: string; slug: string }> };
@@ -56,9 +61,11 @@ export async function generateMetadata(props: P) {
   const title = page?.name || post?.seo?.metaTitle || post?.title || work?.name;
   const workDesc = work ? trimMeta(`${work.headline} ${work.choice}`) : undefined;
   const postRawDesc = post ? post.seo?.metaDescription || post.intro : undefined;
+  const postFallbackBody =
+    post?.sections[0]?.body || (post ? extractBodyPlainText(post.body) : "");
   const postDesc =
-    post && postRawDesc && postRawDesc.trim().length < 70 && post.sections[0]?.body
-      ? trimMeta(`${postRawDesc} ${post.sections[0].body}`)
+    post && postRawDesc && postRawDesc.trim().length < 70 && postFallbackBody
+      ? trimMeta(`${postRawDesc} ${postFallbackBody}`)
       : postRawDesc;
   const description = page?.intro || postDesc || workDesc;
   const canonical = "/" + kind + "/" + slug;

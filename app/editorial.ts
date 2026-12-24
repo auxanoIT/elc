@@ -406,7 +406,7 @@ const seeds = [
     0,
     "video-openings",
     "Which opening earns a sale?",
-    "Test one reason to buy at a time.",
+    "Test one reason to buy at a time in your first three seconds, while holding offer, price, and landing page steady.",
     "Write the first three seconds",
     "Film a bag closing around a laptop. For the second version, start with a commuter juggling a laptop and a tote. One explains capacity and the other makes the inconvenience visible.",
     "Keep the rest steady",

@@ -111,12 +111,12 @@ form.briefCard {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #ed531c;
+  color: #b83c10;
 }
 
 .stepName {
   font-size: 14px;
-  color: #64748b;
+  color: #526074;
   font-weight: 500;
 }
 
@@ -182,7 +182,7 @@ form.briefCard legend {
 .briefIntro {
   font-size: 16px;
   line-height: 1.48;
-  color: #64748b;
+  color: #526074;
   margin: 0 0 24px;
   max-width: 580px;
 }

@@ -43,11 +43,24 @@ async function lookup({ params }: P) {
   if (!page && !work && !post) notFound();
   return { page, work, post, slug, kind };
 }
+function trimMeta(text: string, max = 158): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const sliced = clean.slice(0, max - 1);
+  const cut = sliced.lastIndexOf(" ");
+  return (cut > 80 ? sliced.slice(0, cut) : sliced).replace(/[,:;—-]+$/, "") + "…";
+}
+
 export async function generateMetadata(props: P) {
   const { page, work, post, slug, kind } = await lookup(props);
   const title = page?.name || post?.seo?.metaTitle || post?.title || work?.name;
-  const description =
-    page?.intro || post?.seo?.metaDescription || post?.intro || work?.headline;
+  const workDesc = work ? trimMeta(`${work.headline} ${work.choice}`) : undefined;
+  const postRawDesc = post ? post.seo?.metaDescription || post.intro : undefined;
+  const postDesc =
+    post && postRawDesc && postRawDesc.trim().length < 70 && post.sections[0]?.body
+      ? trimMeta(`${postRawDesc} ${post.sections[0].body}`)
+      : postRawDesc;
+  const description = page?.intro || postDesc || workDesc;
   const canonical = "/" + kind + "/" + slug;
 
   if (post) {

@@ -5,14 +5,14 @@ import { useState } from "react";
 import "./clients.css";
 
 const clients = [
-  ["service-centre", "Service Centre"],
-  ["globe", "Client logo with a globe and three curved lines"],
-  ["itshop", "ITShop"],
-  ["ideal-solutions", "Ideal Solutions"],
-  ["auxano", "Auxano Solutions Technology Limited"],
-  ["energychain", "EnergyChain"],
-  ["noahsark", "Noahsark Farmfoods Limited"],
-];
+  ["service-centre", "Service Centre", 384, 128],
+  ["globe", "Client logo with a globe and three curved lines", 128, 128],
+  ["itshop", "ITShop", 749, 194],
+  ["ideal-solutions", "Ideal Solutions", 640, 131],
+  ["auxano", "Auxano Solutions Technology Limited", 256, 96],
+  ["energychain", "EnergyChain", 132, 116],
+  ["noahsark", "Noahsark Farmfoods Limited", 600, 155],
+] as const;
 
 export function Clients() {
   const [paused, setPaused] = useState(false);
@@ -38,12 +38,14 @@ export function Clients() {
           <div className="client-track">
             {[0, 1, 2].map((copy) => (
               <ul key={copy} aria-hidden={copy !== 0}>
-                {clients.map(([id, name]) => (
+                {clients.map(([id, name, width, height]) => (
                   <li key={id}>
                     <img
                       className={id}
                       src={`/clients/${id}.png`}
                       alt={copy ? "" : name}
+                      width={width}
+                      height={height}
                       loading="lazy"
                       decoding="async"
                     />

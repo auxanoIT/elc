@@ -60,16 +60,15 @@ const config: NextConfig = {
           },
         ],
       },
-      { source: "/work/:path*", headers: immutableHeaders },
-      { source: "/pillars/:path*", headers: immutableHeaders },
-      { source: "/team/:path*", headers: immutableHeaders },
-      { source: "/reel/:path*", headers: immutableHeaders },
-      { source: "/nav/:path*", headers: immutableHeaders },
-      { source: "/clients/:path*", headers: immutableHeaders },
-      { source: "/brand/:path*", headers: immutableHeaders },
-      { source: "/about/:path*", headers: immutableHeaders },
-      { source: "/approach/:path*", headers: immutableHeaders },
-      { source: "/industries/:path*", headers: immutableHeaders },
+      {
+        source:
+          "/:folder(work|pillars|team|reel|nav|clients|brand|about|approach|industries)/:file(.+\\.(?:webp|png|jpg|jpeg|avif|svg|ico|woff2|gif|mp4|webm))",
+        headers: immutableHeaders,
+      },
+      {
+        source: "/:file([^/]+\\.(?:webp|png|jpg|jpeg|avif|svg|ico|woff2))",
+        headers: immutableHeaders,
+      },
     ];
   },
 };

@@ -1,4 +1,4 @@
-import { ArrowLeft, BookOpen } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import type { ReactNode } from "react";
 import { services, serviceUrl } from "./data";
 import {
@@ -14,6 +14,7 @@ import {
 } from "./editorial";
 import { End, Json } from "./blocks";
 import { BlogHubClient } from "./blog-hub-client";
+import { optimizeSanityImage } from "./media";
 import { ORG_ID } from "./schema";
 import { SITE_URL, absUrl } from "./site";
 import "./blog-cluster.css";
@@ -111,7 +112,7 @@ function RichBody({ blocks }: { blocks: BodyBlock[] }) {
           className={isWide ? "bcInlineFigure isWide" : "bcInlineFigure"}
         >
           <img
-            src={block.url}
+            src={optimizeSanityImage(block.url, 1280)}
             alt={block.alt || block.caption || ""}
             width={block.width}
             height={block.height}
@@ -311,7 +312,7 @@ export function ClusterArticleView({
       <article className="wrap bcArticleWrap">
         <div className="bcBackRow">
           <a href={`/blog#${pillar.slug}`} className="bcBackLink">
-            <ArrowLeft size={15} aria-hidden="true" /> {pillar.name} Cluster
+            <ArrowLeft size={15} aria-hidden="true" /> {pillar.name}
           </a>
           <span className="bcSubMeta">
             <a href={serviceUrl(post.service)}>{subName}</a>
@@ -320,15 +321,6 @@ export function ClusterArticleView({
 
         <header className="bcArticleHead">
           <div className="bcRoleRow">
-            <span className={isPillar ? "bcBadgeHub" : "bcBadgeSpoke"}>
-              {isPillar ? (
-                <>
-                  <BookOpen size={13} aria-hidden="true" /> Pillar Guide
-                </>
-              ) : (
-                "Cluster Article"
-              )}
-            </span>
             {post.readTime && <span className="bcSubMeta">{post.readTime}</span>}
             {pubDate && <span className="bcSubMeta">{pubDate}</span>}
             {post.author && <span className="bcSubMeta">By {post.author}</span>}
@@ -341,8 +333,10 @@ export function ClusterArticleView({
         {post.coverImage?.url && (
           <figure className="bcCoverFigure">
             <img
-              src={post.coverImage.url}
+              src={optimizeSanityImage(post.coverImage.url, 1080)}
               alt={post.coverImage.alt || post.title}
+              width={1344}
+              height={756}
               fetchPriority="high"
               decoding="async"
             />
@@ -352,8 +346,7 @@ export function ClusterArticleView({
         {!isPillar && parentPillar && parentPillar.slug !== post.slug && (
           <a href={`/blog/${parentPillar.slug}`} className="bcParentBanner">
             <div>
-              <span className="bcBadgeHub">Part of the {pillar.name} Cluster</span>
-              <strong>Read the full Pillar Guide: {parentPillar.title}</strong>
+              <strong>Read next: {parentPillar.title}</strong>
             </div>
           </a>
         )}
@@ -417,7 +410,6 @@ export function ClusterArticleView({
 
             <div className="bcServiceCta">
               <div>
-                <small>{pillar.name}</small>
                 <strong>Need help with {subName.toLowerCase()}?</strong>
               </div>
               <a href={serviceUrl(post.service)} className="bcServiceBtn">
@@ -433,9 +425,7 @@ export function ClusterArticleView({
             aria-labelledby="bc-related-heading"
           >
             <h2 id="bc-related-heading">
-              {isPillar
-                ? `Explore the ${pillar.name} Cluster`
-                : `More in the ${pillar.name} Cluster`}
+              More in {pillar.name}
             </h2>
             <div className="bcRelatedGrid">
               {(isPillar ? clusterPosts : related).map((item) => (
@@ -445,17 +435,6 @@ export function ClusterArticleView({
                   className="bcSpokeCard"
                 >
                   <div className="bcRoleRow">
-                    <span
-                      className={
-                        item.clusterRole === "pillar"
-                          ? "bcBadgeHub"
-                          : "bcBadgeSpoke"
-                      }
-                    >
-                      {item.clusterRole === "pillar"
-                        ? "Pillar Guide"
-                        : "Cluster Article"}
-                    </span>
                     <span className="bcSubMeta">{serviceName(item.service)}</span>
                   </div>
                   <h3>{item.title}</h3>

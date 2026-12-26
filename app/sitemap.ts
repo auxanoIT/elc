@@ -15,7 +15,7 @@ import {
   toSitemapVideo,
 } from "./video-catalog";
 
-export const revalidate = 300;
+export const revalidate = 1800;
 
 const BUILD_DATE = new Date("2026-12-22T00:00:00+01:00");
 
@@ -33,16 +33,7 @@ function dedupeImages(list: (string | undefined)[]): string[] {
   return out;
 }
 
-const blogThumbOverrides: Record<string, string> = {
-  "where-websites-lose-customers": "/reel/4.webp",
-  "after-hours-enquiries": "/nav/artificial-intelligence.webp",
-  "memorable-campaigns": "/reel/5.webp",
-  "lead-quality": "/nav/marketing-growth.webp",
-  "website-migration": "/work/ideal.webp",
-  checkout: "/work/itshop-mobile.webp",
-  "pilot-ai": "/nav/artificial-intelligence.webp",
-  "video-openings": "/nav/creative-production.webp",
-};
+const blogThumbOverrides: Record<string, string> = {};
 
 const clientLogos = [
   "/clients/service-centre.png",

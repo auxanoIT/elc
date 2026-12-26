@@ -11,7 +11,7 @@ import SubServiceStudio from "../../../../sub-service-studio";
 import { ORG_ID } from "../../../../schema";
 import { SITE_URL, absUrl } from "../../../../site";
 
-export const revalidate = 300;
+export const revalidate = 1800;
 
 type P = { params: Promise<{ pillar: string; sub: string }> };
 

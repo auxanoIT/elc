@@ -21,6 +21,65 @@ const config: NextConfig = {
   experimental: {
     optimizePackageImports: ["lucide-react"],
   },
+  async redirects() {
+    return [
+      {
+        source: "/blog/video-openings",
+        destination: "/blog/ai-video-advertising-cost-nigeria",
+        permanent: true,
+      },
+      {
+        source: "/blog/production-brief",
+        destination: "/blog/motion-graphics-vs-live-action-b2b",
+        permanent: true,
+      },
+      {
+        source: "/blog/memorable-campaigns",
+        destination: "/blog/ai-video-advertising-cost-nigeria",
+        permanent: true,
+      },
+      {
+        source: "/blog/after-hours-enquiries",
+        destination: "/blog/whatsapp-ai-agent-nigeria-business-guide",
+        permanent: true,
+      },
+      {
+        source: "/blog/pilot-ai",
+        destination: "/blog/private-ai-internal-documents-rag-ndpa",
+        permanent: true,
+      },
+      {
+        source: "/blog/handoff",
+        destination: "/blog/whatsapp-ai-agent-nigeria-business-guide",
+        permanent: true,
+      },
+      {
+        source: "/blog/where-websites-lose-customers",
+        destination: "/blog/enterprise-website-development-cost-nigeria",
+        permanent: true,
+      },
+      {
+        source: "/blog/website-migration",
+        destination: "/blog/enterprise-website-development-cost-nigeria",
+        permanent: true,
+      },
+      {
+        source: "/blog/checkout",
+        destination: "/blog/custom-software-vs-off-the-shelf-saas-nigeria",
+        permanent: true,
+      },
+      {
+        source: "/blog/lead-quality",
+        destination: "/blog/google-ads-vs-meta-ads-b2b-nigeria",
+        permanent: true,
+      },
+      {
+        source: "/blog/form-friction",
+        destination: "/blog/google-ads-vs-meta-ads-b2b-nigeria",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

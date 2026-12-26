@@ -9,7 +9,7 @@ import { DEFAULT_OG_IMAGE, SITE_URL, absUrl } from "../../site";
 import { ABOUT_VIDEOS, REEL_VIDEOS } from "../../video-catalog";
 import { team, pillars, services, markets, url } from "../../data";
 import { notFound } from "next/navigation";
-export const revalidate = 60;
+export const revalidate = 1800;
 const info: Record<string, string[]> = {
   services: [
     "Services",
@@ -300,7 +300,6 @@ export default async function Index({ params }: P) {
               </div>
             </div>
             <section className="meaning">
-              <small className="tag">Our name</small>
               <h2>Excellence in motion.</h2>
               <p>
                 We invented the name Nobizara and gave its three parts a meaning

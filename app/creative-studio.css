@@ -534,8 +534,96 @@ body:has(.studioDialog[open]) {
     cursor: none;
   }
 }
-.studio :is(.studioTrack, .studioNotes, .studioClose) h2 {
+.studio :is(.studioTrack, .studioEditorial, .studioNotes, .studioClose) h2 {
   font-size: clamp(42px, 5.6vw, 108px);
+}
+.studioEditorial {
+  padding: 8vw 6vw;
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(40px, 6vw, 96px);
+  border-bottom: var(--edge);
+  align-items: start;
+}
+.studioEditorialLead {
+  position: sticky;
+  top: 112px;
+}
+.studioEditorialLead h2 {
+  font-size: clamp(38px, 4.3vw, 74px) !important;
+  line-height: 0.98;
+}
+.studioEditorialIntro {
+  margin: 26px 0 0;
+  max-width: 44ch;
+  font-size: clamp(17px, 1.2vw, 20px);
+  line-height: 1.62;
+  color: #d6dfec;
+}
+.studioEditorialGuides {
+  display: grid;
+  gap: 14px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid #ffffff22;
+}
+.studioEditorialGuides a {
+  color: #ffffff;
+  font-size: 15.5px;
+  font-weight: 560;
+  line-height: 1.45;
+  text-decoration: underline;
+  text-decoration-color: #ff6b3599;
+  text-underline-offset: 4px;
+  transition: color 0.2s var(--ease), text-decoration-color 0.2s var(--ease);
+}
+.studioEditorialGuides a:hover {
+  color: var(--orange);
+  text-decoration-color: var(--orange);
+}
+.studioEditorialBody {
+  display: grid;
+}
+.studioEditorialBlock {
+  padding: 32px 0;
+  border-top: 1px solid #ffffff22;
+}
+.studioEditorialBlock:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+.studioEditorialBlock h3 {
+  margin: 0 0 16px;
+  font-size: clamp(22px, 1.85vw, 30px);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.18;
+  color: #ffffff;
+}
+.studioEditorialBlock p {
+  margin: 0 0 16px;
+  max-width: 64ch;
+  font-size: clamp(16px, 1.08vw, 18px);
+  line-height: 1.72;
+  color: #d6dfec;
+}
+.studioEditorialBlock p:last-child {
+  margin-bottom: 0;
+}
+.studioEditorialBlock ul {
+  margin: 18px 0 0;
+  padding-left: 1.2em;
+  display: grid;
+  gap: 11px;
+  max-width: 62ch;
+}
+.studioEditorialBlock li {
+  font-size: clamp(15.5px, 1.04vw, 17.5px);
+  line-height: 1.62;
+  color: #e6ecf5;
+}
+.studioEditorialBlock li::marker {
+  color: var(--orange);
 }
 .studioNotes {
   padding: 8vw 6vw;
@@ -745,6 +833,14 @@ body:has(.studioDialog[open]) {
     width: 27%;
     right: 0;
     height: 88%;
+  }
+  .studioEditorial {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding: 62px 6vw;
+  }
+  .studioEditorialLead {
+    position: static;
   }
   .studioNotes {
     grid-template-columns: 1fr;

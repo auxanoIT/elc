@@ -4,9 +4,8 @@ import { Showcase } from "../showcase";
 import { Json } from "../blocks";
 import { FilmHero } from "../ui";
 import { Industries, Trust, Invitation, StoryImage } from "../closing";
-import { features } from "../features";
-import { reels } from "../reels";
 import { articles } from "../editorial";
+import { optimizeSanityImage } from "../media";
 import { Cinema } from "../cinema";
 import { Introduction } from "../introduction";
 import { Clients } from "../clients";
@@ -22,10 +21,26 @@ import {
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "../site";
 import { HERO_SHOWREEL_VIDEO } from "../video-catalog";
 
-export const revalidate = 300;
+export const revalidate = 1800;
+
+const HOME_FLAGSHIP_SLUGS = [
+  "enterprise-website-development-cost-nigeria",
+  "whatsapp-ai-agent-nigeria-business-guide",
+  "ai-video-advertising-cost-nigeria",
+];
 
 export default async function Home() {
   const stories = await articles();
+  const picked = HOME_FLAGSHIP_SLUGS.map((slug) =>
+    stories.find((p) => p.slug === slug),
+  ).filter((p): p is NonNullable<typeof p> => Boolean(p));
+  const featuredStories =
+    picked.length === 3
+      ? picked
+      : stories.filter((p) => p.clusterRole === "pillar").slice(0, 3).length ===
+          3
+        ? stories.filter((p) => p.clusterRole === "pillar").slice(0, 3)
+        : stories.slice(0, 3);
   return (
     <main>
       <Json
@@ -73,22 +88,23 @@ export default async function Home() {
           creative decisions shaping modern business.
         </p>
         <div className="stories">
-          {features.map((f) => {
-            const post = stories.find((p) => p.slug === f.slug);
-            return (
-              post && (
-                <a key={f.slug} href={"/blog/" + f.slug}>
-                  <StoryImage src={reels[f.film]} time={f.time} />
-                  <small>{f.category}</small>
-                  <h3>
-                    <span>{post.title}</span>
-                  </h3>
-                  <p>{post.intro}</p>
-                  <strong>Read insight</strong>
-                </a>
-              )
-            );
-          })}
+          {featuredStories.map((post) => (
+            <a key={post.slug} href={"/blog/" + post.slug}>
+              <StoryImage
+                imageUrl={
+                  post.coverImage?.url
+                    ? optimizeSanityImage(post.coverImage.url, 900)
+                    : `/pillars/${post.service}-1.webp`
+                }
+                alt={post.coverImage?.alt || post.title}
+              />
+              <h3>
+                <span>{post.title}</span>
+              </h3>
+              <p>{post.intro}</p>
+              <strong>Read insight</strong>
+            </a>
+          ))}
         </div>
         <a className="textLink" href="/blog">
           Explore all insights

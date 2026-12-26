@@ -358,16 +358,36 @@ export function FilmHero() {
     const film = video.current!;
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     let manual = false;
+    let attachTimer = 0;
+    const attach = () => {
+      if (!film.src) {
+        film.src = optimizeVideoUrl(
+          HERO_VIDEO_URL,
+          window.innerWidth <= 760 ? 720 : 1280,
+        );
+      }
+    };
     const sync = () => {
-      if (document.hidden || !visible || (!manual && motion.matches) || stopped)
+      if (document.hidden || !visible || (!manual && motion.matches) || stopped) {
         film.pause();
-      else film.play().catch(() => {});
+      } else {
+        attach();
+        film.play().catch(() => {});
+      }
     };
     let visible = true,
       stopped = false;
     const observer = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
-      sync();
+      if (visible) {
+        if (!attachTimer && !film.src && !motion.matches) {
+          attachTimer = window.setTimeout(sync, 160);
+        } else {
+          sync();
+        }
+      } else {
+        film.pause();
+      }
     });
     const click = () => {
       manual = true;
@@ -380,6 +400,7 @@ export function FilmHero() {
     document.addEventListener("visibilitychange", sync);
     motion.addEventListener("change", sync);
     return () => {
+      window.clearTimeout(attachTimer);
       observer.disconnect();
       button.removeEventListener("click", click);
       document.removeEventListener("visibilitychange", sync);
@@ -395,13 +416,12 @@ export function FilmHero() {
         loop
         playsInline
         preload="none"
-        poster={cloudinaryPoster(HERO_VIDEO_URL, 0, 1400)}
-        src={optimizeVideoUrl(HERO_VIDEO_URL, 1280)}
+        poster={cloudinaryPoster(HERO_VIDEO_URL, 0, 960)}
         onPlaying={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onError={(e) => {
           const v = e.currentTarget;
-          if (v.src !== HERO_VIDEO_URL) {
+          if (v.src && v.src !== HERO_VIDEO_URL) {
             v.src = HERO_VIDEO_URL;
             v.play().catch(() => {});
           } else {
@@ -411,7 +431,6 @@ export function FilmHero() {
       />
       <div className="billboard">
         <div className="film-copy">
-          <small>Creative Technology</small>
           <h1>
             <span>
               The Winning{" "}
@@ -485,7 +504,6 @@ export function Lab({ initial = 0 }: { initial?: number }) {
   const [label, question, choices, answers] = demos[i];
   return (
     <div className="lab">
-      <small className="tag">Interactive example</small>
       <div className="tabs">
         {demos.map(([n], k) => (
           <button

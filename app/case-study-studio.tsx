@@ -501,9 +501,6 @@ export default function CaseStudyStudio({
                     />
                   </div>
                   <div className="csRelatedBody">
-                    <span className="csRelatedService">
-                      {item.serviceName}
-                    </span>
                     <h3>{item.name}</h3>
                     <p>{item.headline}</p>
                     <span className="csRelatedCta">Read case study</span>

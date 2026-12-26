@@ -123,14 +123,10 @@
   object-fit: cover;
   transition: transform 0.8s var(--motion);
 }
-.stories small {
-  color: var(--slate);
-  font-weight: 600;
-}
 .stories h3 {
   font-size: clamp(25px, 2.13vw, 40px);
   letter-spacing: -0.05em;
-  margin-top: 10px;
+  margin-top: 18px;
   text-wrap: initial;
 }
 .stories a:first-child h3 {

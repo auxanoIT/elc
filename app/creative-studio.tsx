@@ -240,7 +240,7 @@ function StudioGalleryCarousel({
     >
       <img
         src={entry.image}
-        alt={entry.label}
+        alt=""
         loading="lazy"
         decoding="async"
         draggable={false}
@@ -589,6 +589,44 @@ export default function CreativeStudio({
               </article>
             );
           })}
+        </div>
+      </section>
+      <section
+        className="studioEditorial"
+        aria-labelledby="editorial-heading"
+      >
+        <div className="studioEditorialLead">
+          <h2 id="editorial-heading">
+            {config.editorial.heading[0]}
+            <br />
+            {config.editorial.heading[1]}
+            <span>.</span>
+          </h2>
+          <p className="studioEditorialIntro">{config.editorial.lead}</p>
+          <div className="studioEditorialGuides">
+            {config.editorial.guides.map((guide) => (
+              <a key={guide.href} href={guide.href}>
+                {guide.title}
+              </a>
+            ))}
+          </div>
+        </div>
+        <div className="studioEditorialBody">
+          {config.editorial.blocks.map((block) => (
+            <article key={block.title} className="studioEditorialBlock">
+              <h3>{block.title}</h3>
+              {block.paragraphs.map((para) => (
+                <p key={para}>{para}</p>
+              ))}
+              {block.points && block.points.length > 0 && (
+                <ul>
+                  {block.points.map((pt) => (
+                    <li key={pt}>{pt}</li>
+                  ))}
+                </ul>
+              )}
+            </article>
+          ))}
         </div>
       </section>
       <section className="studioNotes">

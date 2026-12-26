@@ -170,7 +170,17 @@ export function Invitation() {
     </section>
   );
 }
-export function StoryImage({ src, time }: { src: string; time: number }) {
+export function StoryImage({
+  src,
+  time,
+  imageUrl,
+  alt = "",
+}: {
+  src?: string;
+  time?: number;
+  imageUrl?: string;
+  alt?: string;
+}) {
   return (
     <div
       className="storyImage"
@@ -180,15 +190,19 @@ export function StoryImage({ src, time }: { src: string; time: number }) {
         e.currentTarget.style.setProperty("--y", e.clientY - box.top + "px");
       }}
     >
-      <img
-        loading="lazy"
-        alt=""
-        src={poster(src, time, 960)}
-        srcSet={[480, 800, 1200, 1600]
-          .map((w) => poster(src, time, w) + " " + w + "w")
-          .join(",")}
-        sizes="(max-width:760px) 88vw, 45vw"
-      />
+      {imageUrl ? (
+        <img loading="lazy" decoding="async" alt={alt} src={imageUrl} />
+      ) : (
+        <img
+          loading="lazy"
+          alt={alt}
+          src={poster(src || "", time || 0, 960)}
+          srcSet={[480, 800, 1200, 1600]
+            .map((w) => poster(src || "", time || 0, w) + " " + w + "w")
+            .join(",")}
+          sizes="(max-width:760px) 88vw, 45vw"
+        />
+      )}
     </div>
   );
 }

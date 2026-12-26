@@ -70,8 +70,9 @@ const { chromium } = require("playwright"),
     assert(paths.length >= 50);
     for (const path of [
       "/work/ist", "/work/ideal", "/work/auxano", "/work/itshop",
-      "/blog/where-websites-lose-customers", "/blog/after-hours-enquiries",
-      "/blog/memorable-campaigns",
+      "/blog/enterprise-website-development-cost-nigeria",
+      "/blog/whatsapp-ai-agent-nigeria-business-guide",
+      "/blog/ai-video-advertising-cost-nigeria",
     ]) assert(paths.includes(path), path);
     const errors = [];
     for (let path of paths) {

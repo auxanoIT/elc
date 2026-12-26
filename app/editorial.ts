@@ -1,5 +1,4 @@
 import { cache } from "react";
-import { features } from "./features";
 import { featured } from "./featured";
 import { services, pillars } from "./data";
 export type Project = {
@@ -488,112 +487,7 @@ export type Post = {
     targetKeyword?: string;
   };
 };
-const seeds = [
-  [
-    0,
-    "video-openings",
-    "Which opening earns a sale?",
-    "Test one reason to buy at a time in your first three seconds, while holding offer, price, and landing page steady.",
-    "Write the first three seconds",
-    "Film a bag closing around a laptop. For the second version, start with a commuter juggling a laptop and a tote. One explains capacity and the other makes the inconvenience visible.",
-    "Keep the rest steady",
-    "Use the same price, audience, product page and closing shot. Give each version a tracking code. Compare paid orders after cancellations and check whether either version had enough sales to draw a conclusion.",
-  ],
-  [
-    1,
-    "production-brief",
-    "What belongs in a commercial brief?",
-    "Write down the decision the film must help someone make before discussing cameras.",
-    "Name a doubt",
-    "Ask sales for the question they hear just before a deal stalls. If buyers doubt installation is straightforward, show the steps with a real technician.",
-    "Plan every crop",
-    "Sketch a wide and vertical frame. Keep important action inside both or budget for a second setup. List music, usage territory and duration before approving the shoot.",
-  ],
-  [
-    5,
-    "pilot-ai",
-    "How to choose a first AI pilot",
-    "Pick a task your team can already judge.",
-    "Build a comparison set",
-    "Take representative requests with permission and remove unnecessary personal details. Include conflicting sources and cases where the correct response is to ask a person.",
-    "Count corrections",
-    "Record handling time including review. Score wrong answers separately from safe escalations. Set a limit for unacceptable errors before anyone sees the results.",
-  ],
-  [
-    7,
-    "handoff",
-    "When should an assistant hand over?",
-    "Name the person responsible for exceptions before connecting an assistant to a live inbox.",
-    "Define a stop rule",
-    "A standard delivery question can use a published policy. A damaged order should go to a service rep with the conversation and order reference.",
-    "Close the loop",
-    "Stop reminders when the customer replies. Sample handoffs weekly and check time until a human responds, including outside staffed hours.",
-  ],
-  [
-    10,
-    "website-migration",
-    "How to move an enterprise website without losing enquiries",
-    "Inventory every page that produces an enquiry or supports one.",
-    "Follow an old link",
-    "Export search landing pages and active ad destinations. Assign each an equivalent new page. Test the redirect from the original address through to booking confirmation.",
-    "Check the receiving end",
-    "Submit a labelled test for each form. Confirm source, owner and next action in the CRM. Compare errors and accepted leads against the baseline.",
-  ],
-  [
-    11,
-    "checkout",
-    "Where does a mobile checkout lose buyers?",
-    "Test a purchase on a phone with a slow connection and a new delivery address.",
-    "Watch the price change",
-    "Record when delivery charges appear. If they arrive after a long form, try an early estimate by area.",
-    "Test recovery",
-    "Cancel a payment and return to the store. Confirm the basket survives and retrying creates one paid order. Reconcile payment events with order records.",
-  ],
-  [
-    18,
-    "lead-quality",
-    "What is a qualified lead worth?",
-    "Work backwards from gross profit and the share you can spend acquiring a customer.",
-    "Calculate the ceiling",
-    "Suppose an order contributes ₦100,000 before marketing. A 25% allowance leaves ₦25,000 per customer. If one in five qualified leads buys, that gives ₦5,000 per qualified lead before other acquisition costs.",
-    "Review by source",
-    "Group leads by source and wait for the sales cycle to finish. Replace assumptions with actual close rates. Account for sales costs before setting a media bid.",
-  ],
-  [
-    19,
-    "form-friction",
-    "Should you shorten your enquiry form?",
-    "A shorter form helps only if sales can still act on the answers.",
-    "Audit each question",
-    "Ask what decision changes with each field. Remove questions nobody uses. Keep location if it decides whether the service is available.",
-    "Measure the right end",
-    "Compare accepted opportunities per visit and time spent qualifying each enquiry. Track incomplete forms separately from people who finish and never reply.",
-  ],
-] as const;
-export const posts: Post[] = [
-  ...features.map((f) => ({
-    ...f,
-    clusterRole: "pillar" as const,
-    featured: true,
-    author: "Nobizara Editorial",
-    readTime: "4 min read",
-  })),
-  ...seeds.map(([i, slug, title, intro, h, b, h2, b2]) => ({
-    service: services[i].slug,
-    slug,
-    title,
-    intro,
-    sections: [
-      { heading: h, body: b },
-      { heading: h2, body: b2 },
-    ],
-    clusterRole: (slug === "lead-quality" ? "pillar" : "cluster") as
-      | "pillar"
-      | "cluster",
-    author: "Nobizara Editorial",
-    readTime: "3 min read",
-  })),
-];
+export const posts: Post[] = [];
 export function topic(p: Post) {
   return pillars[services.find((s) => s.slug === p.service)!.i];
 }
@@ -625,10 +519,10 @@ export const articles = cache(async () => {
         dataset +
         "?perspective=published&query=" +
         encodeURIComponent(q),
-      { next: { revalidate: 60 }, signal: AbortSignal.timeout(2500) },
+      { next: { revalidate: 1800 }, signal: AbortSignal.timeout(5000) },
     );
     if (!r.ok) throw Error();
-    const all = new Map(posts.map((p) => [p.slug, p]));
+    const validPosts: Post[] = [];
     for (const p of (await r.json()).result as Post[]) {
       const validBody = Array.isArray(p?.body) && p.body.length > 0;
       const validSections =
@@ -646,7 +540,7 @@ export const articles = cache(async () => {
         typeof p.intro === "string" &&
         (validBody || validSections)
       ) {
-        all.set(p.slug, {
+        validPosts.push({
           ...p,
           body: validBody ? p.body : undefined,
           sections: validSections ? p.sections : [],
@@ -671,7 +565,7 @@ export const articles = cache(async () => {
         });
       }
     }
-    return [...all.values()];
+    return validPosts.length > 0 ? validPosts : posts;
   } catch {
     console.warn("Sanity unavailable. Serving bundled articles.");
     return posts;

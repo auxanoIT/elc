@@ -1,6 +1,13 @@
-import "@fontsource-variable/dm-sans";
+import { DM_Sans } from "next/font/google";
 import "../style.css";
 import "../closing.css";
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  display: "swap",
+  adjustFontFallback: true,
+  variable: "--font-dm-sans",
+});
 import { SiteChrome } from "../site-chrome";
 import { articles, extractBodyHeadings, projects } from "../editorial";
 import { pillars, services, pages, url, serviceUrl } from "../data";
@@ -281,7 +288,7 @@ export default async function Layout({
   ].map(([name, slug]) => ({ name, slug, href: serviceUrl(slug) }));
 
   return (
-    <html lang="en">
+    <html lang="en" className={dmSans.variable}>
       <head>
         <link
           rel="preconnect"
@@ -289,6 +296,8 @@ export default async function Layout({
           crossOrigin=""
         />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
+        <link rel="preconnect" href="https://cdn.sanity.io" crossOrigin="" />
+        <link rel="dns-prefetch" href="https://cdn.sanity.io" />
       </head>
       <body id="top">
         <SiteChrome

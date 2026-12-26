@@ -16,7 +16,7 @@ import { ORG_ID, videoObjectNode } from "../../../schema";
 import { SITE_URL, absUrl } from "../../../site";
 import { IST_SOLAR_VERTICAL_VIDEO } from "../../../video-catalog";
 import { notFound, permanentRedirect } from "next/navigation";
-export const revalidate = 60;
+export const revalidate = 1800;
 type P = { params: Promise<{ kind: string; slug: string }> };
 export async function generateStaticParams() {
   return [
@@ -58,7 +58,14 @@ function trimMeta(text: string, max = 158): string {
 
 export async function generateMetadata(props: P) {
   const { page, work, post, slug, kind } = await lookup(props);
-  const title = page?.name || post?.seo?.metaTitle || post?.title || work?.name;
+  const pillarSeo =
+    page && isPillarSlug(page.slug) ? pillarContent[page.slug].seo : undefined;
+  const title =
+    pillarSeo?.metaTitle ||
+    page?.name ||
+    post?.seo?.metaTitle ||
+    post?.title ||
+    work?.name;
   const workDesc = work ? trimMeta(`${work.headline} ${work.choice}`) : undefined;
   const postRawDesc = post ? post.seo?.metaDescription || post.intro : undefined;
   const postFallbackBody =
@@ -67,7 +74,8 @@ export async function generateMetadata(props: P) {
     post && postRawDesc && postRawDesc.trim().length < 70 && postFallbackBody
       ? trimMeta(`${postRawDesc} ${postFallbackBody}`)
       : postRawDesc;
-  const description = page?.intro || postDesc || workDesc;
+  const description =
+    pillarSeo?.metaDescription || page?.intro || postDesc || workDesc;
   const canonical = "/" + kind + "/" + slug;
 
   if (post) {
@@ -416,9 +424,6 @@ export default async function Detail(props: P) {
       <section className="night">
         <div className="wrap pad grid">
           <div>
-            <small className="tag">
-              {sub ? "In practice" : "Our approach"}
-            </small>
             <h2>{page.line}</h2>
             <p>{page.detail}</p>
           </div>

@@ -1,3 +1,9 @@
+import { SITE_URL } from "../site";
+
+export const metadata = {
+  metadataBase: new URL(SITE_URL),
+};
+
 export default function StudioRootLayout({
   children,
 }: {

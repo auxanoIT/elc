@@ -5,7 +5,7 @@ import {
   ChartNoAxesCombined,
 } from "lucide-react";
 import { services, pillars, url } from "./data";
-import { topic, Post } from "./editorial";
+import { Post } from "./editorial";
 export { WorkFilter as Work } from "./work-filter";
 export function CTA({ slug = "" }: { slug?: string }) {
   return (
@@ -54,7 +54,6 @@ export function Reading({ items }: { items: Post[] }) {
     <>
       {items.map((p) => (
         <a className="row reading" href={"/blog/" + p.slug} key={p.slug}>
-          <small>{topic(p).name}</small>
           {p.title}
         </a>
       ))}

@@ -52,7 +52,6 @@ export default async function Contact({
         }}
       />
       <div>
-        <small className="tag">Project enquiry</small>
         <h1>
           Tell us what’s <em>next.</em>
         </h1>

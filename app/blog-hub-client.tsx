@@ -3,20 +3,12 @@
 import { useMemo, useState } from "react";
 import { pillars, services } from "./data";
 import { clusterSummary, type Post } from "./editorial";
+import { optimizeSanityImage } from "./media";
 
-const thumbOverrides: Record<string, string> = {
-  "where-websites-lose-customers": "/reel/4.webp",
-  "after-hours-enquiries": "/nav/artificial-intelligence.webp",
-  "memorable-campaigns": "/reel/5.webp",
-  "lead-quality": "/nav/marketing-growth.webp",
-  "website-migration": "/work/ideal.webp",
-  checkout: "/work/itshop-mobile.webp",
-  "pilot-ai": "/nav/artificial-intelligence.webp",
-  "video-openings": "/nav/creative-production.webp",
-};
+const thumbOverrides: Record<string, string> = {};
 
 function resolveThumb(post: Post) {
-  if (post.coverImage?.url) return post.coverImage.url;
+  if (post.coverImage?.url) return optimizeSanityImage(post.coverImage.url, 640);
   return thumbOverrides[post.slug] || `/pillars/${post.service}-1.webp`;
 }
 
@@ -25,9 +17,9 @@ function serviceName(slug: string) {
 }
 
 const flagshipOrder = [
-  "where-websites-lose-customers",
-  "after-hours-enquiries",
-  "memorable-campaigns",
+  "enterprise-website-development-cost-nigeria",
+  "whatsapp-ai-agent-nigeria-business-guide",
+  "ai-video-advertising-cost-nigeria",
 ];
 
 // Show Digital & Technology first in the white cluster directory to match editorial focus.
@@ -111,10 +103,10 @@ export function BlogHubClient({ posts }: { posts: Post[] }) {
                     src={resolveThumb(guide)}
                     alt={guide.coverImage?.alt || guide.title}
                     loading="eager"
+                    fetchPriority="high"
                     decoding="async"
                   />
                   <div className="bcSpotOverlay">
-                    <span className="bcSpotLabel">Pillar Guide</span>
                     <h2>{guide.title}</h2>
                   </div>
                 </a>
@@ -137,7 +129,6 @@ export function BlogHubClient({ posts }: { posts: Post[] }) {
                   />
                 </div>
                 <div className="bcSpotSingleBody">
-                  <span className="bcSpotLabel">Pillar Guide</span>
                   <h2>{activeCluster.pillarGuide.title}</h2>
                   <p>{activeCluster.pillarGuide.intro}</p>
                   <span className="bcSpotBtn">Read guide</span>

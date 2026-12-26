@@ -28,6 +28,21 @@ export function cloudinaryPoster(
     .replace(/\.mp4(\?.*)?$/i, ".webp");
 }
 
+export function optimizeSanityImage(url: string, width = 1200): string {
+  if (!url || !url.includes("cdn.sanity.io/images/")) return url;
+  if (url.includes("auto=format")) return url;
+  try {
+    const parsed = new URL(url);
+    parsed.searchParams.set("auto", "format");
+    parsed.searchParams.set("fit", "max");
+    parsed.searchParams.set("q", "82");
+    parsed.searchParams.set("w", String(width));
+    return parsed.toString();
+  } catch {
+    return url;
+  }
+}
+
 export function cleanImageUrl(src: string): string {
   return src.split("?")[0];
 }

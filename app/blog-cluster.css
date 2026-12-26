@@ -190,30 +190,6 @@
   margin-bottom: 14px;
 }
 
-.bcBadgeHub {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: rgba(255, 107, 53, 0.16);
-  color: var(--bc-orange);
-}
-
-.bcBadgeSpoke {
-  display: inline-flex;
-  align-items: center;
-  font-size: 12px;
-  font-weight: 650;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--bc-surface);
-  color: var(--bc-navy);
-}
-
 .bcSubMeta {
   font-size: 13px;
   color: var(--bc-muted);
@@ -430,15 +406,6 @@
   inset: auto 0 0 0;
   z-index: 2;
   padding: clamp(20px, 2.2vw, 28px);
-}
-
-.bcSpotLabel {
-  display: inline-block;
-  margin-bottom: 8px;
-  font-size: 12.5px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: #ff6b35;
 }
 
 .bcSpotOverlay h2 {
@@ -1034,18 +1001,17 @@
   background: var(--bc-surface);
 }
 
-.bcServiceCta small {
-  display: block;
-  font-size: 13px;
-  color: var(--bc-muted);
-  margin-bottom: 4px;
-}
-
 .bcServiceCta strong {
   font-size: 20px;
   font-weight: 620;
 }
 
+.bcProse em {
+  color: inherit;
+  font-style: italic;
+}
+
+.bcProse a.bcServiceBtn,
 .bcServiceBtn {
   display: inline-flex;
   align-items: center;
@@ -1053,14 +1019,17 @@
   padding: 13px 22px;
   border-radius: 999px;
   background: var(--bc-orange);
-  color: var(--bc-navy);
+  color: #091122;
   font-weight: 700;
   font-size: 14.5px;
+  text-decoration: none;
 }
 
+.bcProse a.bcServiceBtn:hover,
 .bcServiceBtn:hover {
   background: var(--bc-navy);
   color: #ffffff;
+  text-decoration: none;
 }
 
 .bcKeepReading {

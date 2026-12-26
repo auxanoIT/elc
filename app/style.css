@@ -16,7 +16,7 @@ body {
   margin: 0;
   color: var(--ink);
   font:
-    500 17px/1.45 "DM Sans Variable",
+    500 17px/1.45 var(--font-dm-sans),
     Arial,
     sans-serif;
   letter-spacing: -0.025em;
@@ -570,6 +570,15 @@ form .actions {
 .review b {
   display: block;
 }
+section.clients,
+section.showcase,
+section.reasons,
+section.industries,
+section.journal,
+section.invitation {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
 @media (max-width: 970px) {
   .actions {
     gap: 16px;
@@ -857,13 +866,6 @@ header.over-film .bar .btn:hover {
 .film-copy {
   position: relative;
 }
-.film-copy small {
-  position: absolute;
-  top: 0.47em;
-  font-size: clamp(12px, 1.15vw, 23px);
-  letter-spacing: -0.02em;
-  font-weight: 500;
-}
 .film h1 {
   font-size: min(5.1vw, 102px);
   font-weight: 780;
@@ -875,10 +877,18 @@ header.over-film .bar .btn:hover {
 }
 .film h1 span {
   display: block;
-  animation: enter 0.8s both;
+  animation: heroRise 0.7s cubic-bezier(0.22, 0.78, 0.2, 1) both;
 }
 .film h1 span:first-child {
-  padding-left: 2.8em;
+  animation: none;
+}
+@keyframes heroRise {
+  from {
+    translate: 0 18px;
+  }
+  to {
+    translate: none;
+  }
 }
 .film h1 span:nth-child(2) {
   animation-delay: 0.12s;
@@ -970,6 +980,15 @@ header.over-film .bar .btn:hover {
   background: white;
   color: var(--ink);
 }
+section.clients,
+section.showcase,
+section.reasons,
+section.industries,
+section.journal,
+section.invitation {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
 @media (max-width: 970px) {
   .billboard {
     width: 84%;
@@ -977,26 +996,14 @@ header.over-film .bar .btn:hover {
   .film h1 {
     font-size: 5.8vw;
   }
-  .film-copy small {
-    font-size: 1.3vw;
-  }
 }
 @media (max-width: 760px) {
   .over-film .bar {
     width: 89%;
   }
-  .film-copy small {
-    position: static;
-    display: block;
-    font-size: 14px;
-    margin-bottom: 22px;
-  }
   .film h1 {
     font-size: clamp(30px, 9.8vw, 64px);
     line-height: 1.09;
-  }
-  .film h1 span:first-child {
-    padding: 0;
   }
   .film h1 span:not(:first-child) {
     display: inline;
@@ -1028,8 +1035,5 @@ header.over-film .bar .btn:hover {
   }
   .film h1 {
     font-size: min(5vw, 11vh);
-  }
-  .film-copy small {
-    font-size: min(1.1vw, 2.4vh);
   }
 }

@@ -1,6 +1,7 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { useEffect } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { Phone } from "lucide-react";
 import { Header, Logo } from "./ui";
 import { TawkWidget } from "./tawk-widget";
@@ -22,7 +23,79 @@ export function SiteChrome({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  if (pathname?.startsWith("/studio")) {
+  const router = useRouter();
+  const isStudio = Boolean(pathname?.startsWith("/studio"));
+
+  useEffect(() => {
+    if (isStudio) return;
+
+    function onClick(e: MouseEvent) {
+      if (
+        e.defaultPrevented ||
+        e.button !== 0 ||
+        e.metaKey ||
+        e.ctrlKey ||
+        e.shiftKey ||
+        e.altKey
+      ) {
+        return;
+      }
+
+      const anchor = (e.target as Element | null)?.closest(
+        "a[href]",
+      ) as HTMLAnchorElement | null;
+      if (!anchor) return;
+
+      if (
+        (anchor.target && anchor.target !== "_self") ||
+        anchor.hasAttribute("download") ||
+        anchor.getAttribute("rel")?.includes("external")
+      ) {
+        return;
+      }
+
+      const rawHref = anchor.getAttribute("href") || "";
+      if (
+        !rawHref ||
+        rawHref.startsWith("#") ||
+        /^(mailto:|tel:|javascript:)/i.test(rawHref)
+      ) {
+        return;
+      }
+
+      let target: URL;
+      try {
+        target = new URL(anchor.href, window.location.href);
+      } catch {
+        return;
+      }
+
+      if (target.origin !== window.location.origin) return;
+      if (
+        target.pathname === "/studio" ||
+        target.pathname.startsWith("/studio/") ||
+        target.pathname.startsWith("/api/")
+      ) {
+        return;
+      }
+
+      if (
+        target.pathname === window.location.pathname &&
+        target.search === window.location.search &&
+        target.hash
+      ) {
+        return;
+      }
+
+      e.preventDefault();
+      router.push(target.pathname + target.search + target.hash);
+    }
+
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, [isStudio, router]);
+
+  if (isStudio) {
     return <>{children}</>;
   }
 

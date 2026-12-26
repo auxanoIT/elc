@@ -5,6 +5,13 @@ import { usePathname } from "next/navigation";
 
 const DEFAULT_PROPERTY_ID = "6b2bc07dfa351344424ae33d";
 const DEFAULT_WIDGET_ID = "1kahefqq8";
+const SESSION_KEY = "nbz_tawk_ready";
+
+type TawkWindow = Window & {
+  Tawk_API?: Record<string, unknown>;
+  Tawk_LoadStart?: Date;
+  __nbzTawkInjected?: boolean;
+};
 
 export function TawkWidget() {
   const pathname = usePathname();
@@ -17,9 +24,13 @@ export function TawkWidget() {
 
   useEffect(() => {
     if (isStudio || !propertyId || !widgetId) return;
-    if (document.getElementById("tawk-to-widget")) return;
+    const win = window as TawkWindow;
+    if (win.__nbzTawkInjected || document.getElementById("tawk-to-widget")) {
+      return;
+    }
 
     let loaded = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
     const events: (keyof WindowEventMap)[] = [
       "pointerdown",
       "keydown",
@@ -34,9 +45,24 @@ export function TawkWidget() {
     };
 
     const load = () => {
-      if (loaded || document.getElementById("tawk-to-widget")) return;
+      if (
+        loaded ||
+        win.__nbzTawkInjected ||
+        document.getElementById("tawk-to-widget")
+      ) {
+        return;
+      }
       loaded = true;
+      win.__nbzTawkInjected = true;
       cleanup();
+
+      win.Tawk_API = win.Tawk_API || {};
+      win.Tawk_LoadStart = new Date();
+
+      try {
+        sessionStorage.setItem(SESSION_KEY, "1");
+      } catch {}
+
       const s = document.createElement("script");
       s.id = "tawk-to-widget";
       s.async = true;
@@ -45,11 +71,22 @@ export function TawkWidget() {
       document.head.appendChild(s);
     };
 
+    // If Tawk was already initialized earlier in this browser tab session
+    // (e.g. after a hard refresh), restore immediately without waiting 6s.
+    let warmed = false;
+    try {
+      warmed = sessionStorage.getItem(SESSION_KEY) === "1";
+    } catch {}
+    if (warmed) {
+      load();
+      return;
+    }
+
     events.forEach((ev) =>
       window.addEventListener(ev, load, { passive: true, once: true }),
     );
 
-    const timer = setTimeout(() => {
+    timer = setTimeout(() => {
       if ("requestIdleCallback" in window) {
         (
           window as Window & {

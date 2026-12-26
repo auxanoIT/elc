@@ -118,6 +118,16 @@ export function Header({ entries }: { entries: Entry[] }) {
   }, []);
 
   useEffect(() => {
+    toggle(false);
+    set(false);
+    hide(false);
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  }, [path]);
+
+  useEffect(() => {
     const obs = new IntersectionObserver((items) =>
       items.forEach((x) => {
         if (x.isIntersecting) {
